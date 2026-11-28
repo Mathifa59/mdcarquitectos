@@ -8,7 +8,7 @@ export function BusinessAreas() {
     <section data-header-theme="dark" className="bg-ink text-bone py-[clamp(4.5rem,9vw,8rem)]">
       <div className="shell">
         <p className="label text-bone/60">{areas.label}</p>
-        <h2 className="display t-h2 mt-6 max-w-[16ch]">
+        <h2 className="display t-line mt-6">
           <SplitReveal as="span" className="block">
             {areas.title}
           </SplitReveal>

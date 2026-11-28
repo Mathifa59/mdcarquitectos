@@ -21,8 +21,8 @@ export function Leadership({
       <div className="shell">
         <Rule />
         <div className="grid-12 mt-10 gap-y-6 sm:mt-14">
-          <p className="label text-stone col-span-12 lg:col-span-3">{leadership.label}</p>
-          <h2 className="display t-h2 col-span-12 max-w-[14ch] lg:col-span-9">
+          <p className="label text-stone col-span-12">{leadership.label}</p>
+          <h2 className="display t-line col-span-12">
             <SplitReveal as="span" className="block">
               {leadership.title}
             </SplitReveal>
@@ -38,9 +38,9 @@ export function Leadership({
         {team.length > 0 && (
           <div className="border-ink/15 mt-16 border-t pt-8">
             <p className="label text-stone mb-8">Equipo profesional</p>
-            <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-x-8 gap-y-12 md:grid-cols-2">
               {team.map((m, i) => (
-                <PartnerCard key={m.slug} member={m} photo={photos[m.slug]} index={i} compact />
+                <PartnerCard key={m.slug} member={m} photo={photos[m.slug]} index={i} />
               ))}
             </div>
           </div>

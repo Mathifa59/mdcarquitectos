@@ -10,7 +10,7 @@ export const mariyoli: TeamMember = {
   published: true,
   name: 'Mariyoli Delgado de Rivero',
   role: 'Socia fundadora',
-  headline: 'Arquitectura comercial y gestión de proyectos',
+  headline: 'Arquitectura comercial y corporativa',
   summary:
     'Arquitecta de interiores, egresada de la Universidad Orval, fundadora de MDC Arquitectos. Con 28 años de experiencia profesional, dirige proyectos comerciales, retail, corporativos y de interiorismo. Su especialización integra estrategia de marca, diseño, planificación comercial, implementación y gestión de obras. Ha trabajado con marcas nacionales e internacionales en Perú, Colombia, Bolivia y Venezuela.',
   photo: 'team/mariyoli-delgado',
@@ -32,7 +32,7 @@ export const mariyoli: TeamMember = {
     { label: 'Experiencia', value: '28 años' },
     {
       label: 'Especialidades',
-      value: 'Store Planning · Visual Merchandising · Gestión integral de proyectos',
+      value: 'Arquitectura comercial · Gestión integral de proyectos',
     },
     { label: 'Presencia', value: 'Perú · Colombia · Bolivia · Venezuela' },
   ],
@@ -41,9 +41,9 @@ export const mariyoli: TeamMember = {
     { value: 28, label: 'años de experiencia profesional' },
     { value: 4, label: 'países de experiencia internacional' },
   ],
-  cv: { href: '/docs/cv-mariyoli-delgado-de-rivero.pdf', label: 'Descargar CV' },
+  cv: { href: '/docs/cv-mariyoli-delgado-de-rivero.pdf', label: 'Ver CV' },
   // La clienta encontró confuso "Proyectos Retail" (parecía una categoría): ahora se listan por estudio autor.
-  projectsTitle: 'Proyectos de MD&C',
+  projectsTitle: 'Arquitectura comercial y corporativa',
   projectsBy: 'mdc',
 };
 
@@ -56,7 +56,7 @@ export const jose: TeamMember = {
   published: true,
   name: 'José Canales López',
   role: 'Socio fundador',
-  headline: 'Arquitectura, urbanismo y desarrollo inmobiliario',
+  headline: 'Arquitectura y desarrollo inmobiliario',
   summary:
     'Arquitecto por la Universidad Ricardo Palma, CAP N.° 1145, fundador de Canales Arquitectos. Cuenta con más de cuatro décadas de trayectoria en vivienda multifamiliar, conjuntos habitacionales, urbanismo y edificios empresariales e institucionales. Exdecano nacional del Colegio de Arquitectos del Perú (2002–2005). Su experiencia incluye concursos de arquitectura, planificación y evaluación de proyectos inmobiliarios.',
   photo: 'team/jose-canales',

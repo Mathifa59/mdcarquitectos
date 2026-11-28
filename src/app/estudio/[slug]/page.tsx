@@ -126,11 +126,12 @@ export default async function PerfilPage({ params }: { params: Promise<Params> }
               {m.cv && (
                 <a
                   href={m.cv.href}
-                  download
+                  target="_blank"
+                  rel="noopener noreferrer"
                   data-cursor="link"
                   className="label bg-ink text-bone hover:bg-graphite mt-6 inline-flex w-full items-center justify-between rounded-full px-7 py-5 transition-colors duration-500"
                 >
-                  {m.cv.label} (PDF) <span aria-hidden="true">↓</span>
+                  {m.cv.label} (PDF) <span aria-hidden="true">↗</span>
                 </a>
               )}
             </div>

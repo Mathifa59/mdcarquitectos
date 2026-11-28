@@ -693,6 +693,24 @@
   ],
   "casa-asia-golf": [
     {
+      "src": "/images/projects/casa-asia-golf/04.jpg",
+      "w": 1024,
+      "h": 350,
+      "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAFABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAQF/8QAIRAAAgEACwAAAAAAAAAAAAAAAQIABAUGERIiIzFhY3H/xAAVAQEBAAAAAAAAAAAAAAAAAAABAv/EABYRAQEBAAAAAAAAAAAAAAAAAAABEf/aAAwDAQACEQMRAD8AzDX1IAUjFed88pFoGdDosCOzjyIhtS//2Q==",
+      "source": "canales",
+      "hero": false,
+      "tier": "mid"
+    },
+    {
+      "src": "/images/projects/casa-asia-golf/05.jpg",
+      "w": 1100,
+      "h": 945,
+      "blur": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAOABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAQIDBP/EACQQAAEDAgQHAAAAAAAAAAAAAAECAwQAEQUSMVETITIzQZHR/8QAFAEBAAAAAAAAAAAAAAAAAAAABf/EABoRAAICAwAAAAAAAAAAAAAAAAACERIUMlH/2gAMAwEAAhEDEQA/ALrxWMHVpQsOZRfOFixG4NZ5ONw2+5xhzt0j7TmI2FGyEgEaAeNqBhsnVtPoUhR+hOWk6n//2Q==",
+      "source": "old",
+      "hero": false,
+      "tier": "mid"
+    },
+    {
       "src": "/images/projects/casa-asia-golf/02.jpg",
       "w": 1024,
       "h": 768,
@@ -706,15 +724,6 @@
       "w": 1024,
       "h": 768,
       "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAMABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAgMFBv/EACMQAAICAgECBwAAAAAAAAAAAAECAxEAEgQFFDEyQVFxkcH/xAAUAQEAAAAAAAAAAAAAAAAAAAAB/8QAFhEBAQEAAAAAAAAAAAAAAAAAAQBR/9oADAMBAAIRAxEAPwBUiRd48UsLqF9VP5gcaDjkuRGzFavZ7rKnUn0jA1Vtr8wujfj85nCLDsSbV6Ht9YASrt//2Q==",
-      "source": "canales",
-      "hero": false,
-      "tier": "mid"
-    },
-    {
-      "src": "/images/projects/casa-asia-golf/04.jpg",
-      "w": 1024,
-      "h": 350,
-      "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAFABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAQF/8QAIRAAAgEACwAAAAAAAAAAAAAAAQIABAUGERIiIzFhY3H/xAAVAQEBAAAAAAAAAAAAAAAAAAABAv/EABYRAQEBAAAAAAAAAAAAAAAAAAABEf/aAAwDAQACEQMRAD8AzDX1IAUjFed88pFoGdDosCOzjyIhtS//2Q==",
       "source": "canales",
       "hero": false,
       "tier": "mid"
@@ -851,6 +860,15 @@
   ],
   "multifamiliar-colonial-cissac": [
     {
+      "src": "/images/projects/multifamiliar-colonial-cissac/02.jpg",
+      "w": 1182,
+      "h": 668,
+      "blur": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAJABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAwEF/8QAJhAAAgEBBQkBAAAAAAAAAAAAAQIDAAQFESFhEyIxMjNBc4Gywf/EABQBAQAAAAAAAAAAAAAAAAAAAAL/xAAVEQEBAAAAAAAAAAAAAAAAAAAAEf/aAAwDAQACEQMRAD8AK7xs4pI4RG6jJDxJB761LekSQh2O7hgUDZDQVl3Xzr5z+0lt6Ufr5olH/9k=",
+      "source": "old",
+      "hero": false,
+      "tier": "mid"
+    },
+    {
       "src": "/images/projects/multifamiliar-colonial-cissac/01.jpg",
       "w": 1749,
       "h": 1311,
@@ -946,19 +964,19 @@
   ],
   "residencial-los-ciruelos": [
     {
-      "src": "/images/projects/residencial-los-ciruelos/01.jpg",
+      "src": "/images/projects/residencial-los-ciruelos/02.jpg",
       "w": 2400,
       "h": 1350,
-      "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAJABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAgMEBf/EACEQAAIBAwQDAQAAAAAAAAAAAAEDAgAEEQUhMcEiNHGB/8QAFQEBAQAAAAAAAAAAAAAAAAAAAgT/xAAZEQEAAgMAAAAAAAAAAAAAAAABAAIDITH/2gAMAwEAAhEDEQA/AHWOuMcDHyfI8AjIorlznKybaKyJDeG+ag0Lj86NaKvVZ96qe2WxqIDs/9k=",
+      "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAJABADASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAABAX/xAAiEAABAwIGAwAAAAAAAAAAAAABAAIDBBEFEhMhMYEyUYL/xAAVAQEBAAAAAAAAAAAAAAAAAAAAAv/EABgRAAMBAQAAAAAAAAAAAAAAAAECAwAx/9oADAMBAAIRAxEAPwBpxDXivIWZiR0EGaSnlJdELNPs7hAoePpV3eB6UCrrw4ZTfo3/2Q==",
       "source": "canales",
       "hero": true,
       "tier": "hi"
     },
     {
-      "src": "/images/projects/residencial-los-ciruelos/02.jpg",
+      "src": "/images/projects/residencial-los-ciruelos/01.jpg",
       "w": 2400,
       "h": 1350,
-      "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAJABADASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAABAX/xAAiEAABAwIGAwAAAAAAAAAAAAABAAIDBBEFEhMhMYEyUYL/xAAVAQEBAAAAAAAAAAAAAAAAAAAAAv/EABgRAAMBAQAAAAAAAAAAAAAAAAECAwAx/9oADAMBAAIRAxEAPwBpxDXivIWZiR0EGaSnlJdELNPs7hAoePpV3eB6UCrrw4ZTfo3/2Q==",
+      "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAJABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAgMEBf/EACEQAAIBAwQDAQAAAAAAAAAAAAEDAgAEEQUhMcEiNHGB/8QAFQEBAQAAAAAAAAAAAAAAAAAAAgT/xAAZEQEAAgMAAAAAAAAAAAAAAAABAAIDITH/2gAMAwEAAhEDEQA/AHWOuMcDHyfI8AjIorlznKybaKyJDeG+ag0Lj86NaKvVZ96qe2WxqIDs/9k=",
       "source": "canales",
       "hero": true,
       "tier": "hi"
@@ -1076,6 +1094,15 @@
     }
   ],
   "centro-empresarial-altavista": [
+    {
+      "src": "/images/projects/centro-empresarial-altavista/02.jpg",
+      "w": 760,
+      "h": 808,
+      "blur": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAARABADASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAABQACBP/EACUQAAEEAQMCBwAAAAAAAAAAAAECAwQRABMUMQUGEiEiQWFxgf/EABYBAQEBAAAAAAAAAAAAAAAAAAMBAv/EABcRAQEBAQAAAAAAAAAAAAAAAAARQRL/2gAMAwEAAhEDEQA/AN9vF+EuSl2Mv10tJX5HxHkEe2LR5+41Glpp9okFKeD8jCofVW3NZa23UErJrTKjX5hs1UzeTG45KbJs3VjL1GJS0Xg/ec8/nLLD0mP/2Q==",
+      "source": "old",
+      "hero": false,
+      "tier": "mid"
+    },
     {
       "src": "/images/projects/centro-empresarial-altavista/01.jpg",
       "w": 768,

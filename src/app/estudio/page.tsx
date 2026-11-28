@@ -68,8 +68,8 @@ export default function EstudioPage() {
         <div className="shell">
           <Rule />
           <div className="grid-12 mt-10 gap-y-8 sm:mt-14">
-            <p className="label text-stone col-span-12 lg:col-span-3">{teamText.label}</p>
-            <h2 className="display t-h2 col-span-12 max-w-[14ch] lg:col-span-9">
+            <p className="label text-stone col-span-12">{teamText.label}</p>
+            <h2 className="display t-line col-span-12">
               <SplitReveal as="span" className="block">
                 {teamText.title}
               </SplitReveal>
@@ -85,9 +85,7 @@ export default function EstudioPage() {
           <div className="border-ink/15 mt-16 border-t pt-8 sm:mt-20">
             <p className="label text-stone mb-8">Equipo profesional</p>
             <div className="grid gap-x-8 gap-y-10 md:grid-cols-2">
-              <div className="max-w-[24rem]">
-                <PartnerCard member={renato} photo={ph(renato.photo)} index={2} />
-              </div>
+              <PartnerCard member={renato} photo={ph(renato.photo)} index={2} />
             </div>
           </div>
         </div>

@@ -10,9 +10,9 @@ export function StudioIntro() {
       <div className="shell">
         <Rule />
         <div className="grid-12 mt-10 gap-y-8 sm:mt-14">
-          <p className="label text-stone col-span-12 lg:col-span-3">{studioIntro.label}</p>
-          <div className="col-span-12 lg:col-span-8">
-            <h2 className="display t-h2 max-w-[16ch]">
+          <p className="label text-stone col-span-12">{studioIntro.label}</p>
+          <div className="col-span-12 lg:col-span-9">
+            <h2 className="display t-line">
               <SplitReveal as="span" className="block">
                 {studioIntro.title}
               </SplitReveal>

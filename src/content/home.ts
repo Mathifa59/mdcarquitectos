@@ -55,15 +55,26 @@ export const areas = {
 
 /** Ocho proyectos destacados: cuatro de cada trayectoria, intercalados (orden de la clienta). */
 export const homeFeaturedSlugs = [
+  // Fila 1: dos columnas de arquitectura comercial (izquierda) y dos inmobiliarias (derecha)
   'indian-chic-real-plaza-puruchuco',
-  'residencial-los-ciruelos',
   'oficinas-porta',
-  'centro-empresarial-altavista',
+  'residencial-los-ciruelos',
+  'casa-asia-golf',
+  // Fila 2
   'starbucks-cayma',
+  'topitop-mall-del-sur',
   'multifamiliar-colonial-cissac',
   'cibertec-san-juan-de-lurigancho',
-  'casa-asia-golf',
 ] as const;
+
+/** Destacados que usan su primera foto (portada) en vez de la mejor foto de pantalla completa. */
+export const featuredUseCover: readonly string[] = ['multifamiliar-colonial-cissac', 'casa-asia-golf'];
+
+/** Eslogan de marca (2026-11-28): sello a gran escala sobre negro carbón. */
+export const slogan = {
+  wordmark: 'MD&C ARQUITECTOS',
+  lines: ['Diseñamos identidad.', 'Construimos valor.'],
+} as const;
 
 export const leadership = {
   label: '04 / Dirección y clientes',

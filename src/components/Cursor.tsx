@@ -41,10 +41,9 @@ export function Cursor() {
         });
       }
       const big = next === 'ver' || next === 'arrastrar';
-      gsap.set(dot.current, { mixBlendMode: big ? 'normal' : 'difference' });
       gsap.to(dot.current, {
         scale: big ? 1 : next === 'link' ? 0.42 : 0.14,
-        backgroundColor: big ? '#8a8177' : '#ffffff',
+        backgroundColor: big ? '#8a8177' : '#c8102e',
         duration: 0.5,
         ease: 'expo.out',
         overwrite: 'auto',
@@ -114,7 +113,7 @@ export function Cursor() {
     >
       <div
         ref={dot}
-        className="grid size-[5.5rem] scale-[0.14] place-items-center rounded-full bg-white mix-blend-difference will-change-transform"
+        className="grid size-[5.5rem] scale-[0.14] place-items-center rounded-full bg-[#c8102e] shadow-[0_0_0_2px_rgba(255,255,255,0.9)] will-change-transform"
         style={{ transform: 'scale(0.14)' }}
       >
         <span ref={label} className="label text-ink text-[0.625rem] opacity-0" />

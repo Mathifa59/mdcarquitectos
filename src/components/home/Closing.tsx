@@ -13,7 +13,7 @@ export function Closing() {
     >
       <div className="shell">
         <p className="label text-bone/60 mb-8">{closing.label}</p>
-        <h2 className="display t-h2 max-w-[16ch]">
+        <h2 className="display t-line">
           <SplitReveal as="span" className="block">
             {closing.title}
           </SplitReveal>

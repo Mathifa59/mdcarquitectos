@@ -1,12 +1,11 @@
 'use client';
 
 import { getLenis } from '@/lib/lenis';
-import { nav, site, whatsappUrl } from '@/content/site';
+import { nav, site } from '@/content/site';
 import { slogan } from '@/content/studio';
 import { Logo } from './Logo';
 import { Rule } from './Rule';
 import { TransitionLink } from './TransitionLink';
-import { WhatsAppIcon } from './WhatsAppIcon';
 
 /** Footer grande con logo, datos, WhatsApp y "Volver arriba" animado. */
 export function Footer() {
@@ -59,16 +58,7 @@ export function Footer() {
                   <a href={`mailto:${c.email}`} className="link-draw">
                     {c.email}
                   </a>
-                  <br />
-                  <a
-                    href={whatsappUrl(undefined, c.phone.number)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-cursor="link"
-                    className="link-draw mt-1 inline-flex items-center gap-2"
-                  >
-                    <WhatsAppIcon className="size-4" /> {c.phone.display}
-                  </a>
+
                 </p>
               ))}
               <p className="flex flex-wrap gap-x-6 gap-y-2 pt-1">

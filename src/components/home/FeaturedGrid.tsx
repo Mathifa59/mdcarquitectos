@@ -19,8 +19,8 @@ export function FeaturedGrid({ items }: { items: FeaturedItem[] }) {
       <div className="shell">
         <Rule />
         <div className="grid-12 mt-10 gap-y-6 sm:mt-14">
-          <p className="label text-stone col-span-12 lg:col-span-3">03 / Proyectos destacados</p>
-          <h2 className="display t-h2 col-span-12 max-w-[14ch] lg:col-span-9">
+          <p className="label text-stone col-span-12">03 / Proyectos destacados</p>
+          <h2 className="display t-line col-span-12">
             <SplitReveal as="span" className="block">
               Arquitectura que genera valor.
             </SplitReveal>

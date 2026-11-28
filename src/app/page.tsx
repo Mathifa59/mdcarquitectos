@@ -5,7 +5,8 @@ import { StudioIntro } from '@/components/home/StudioIntro';
 import { BusinessAreas } from '@/components/home/BusinessAreas';
 import { FeaturedGrid } from '@/components/home/FeaturedGrid';
 import { Leadership } from '@/components/home/Leadership';
-import { clientsPage, heroPair, homeFeaturedSlugs } from '@/content/home';
+import { Slogan } from '@/components/home/Slogan';
+import { clientsPage, featuredUseCover, heroPair, homeFeaturedSlugs } from '@/content/home';
 import { heroPhoto, photo } from '@/content/images';
 import { categoryLabel, projectBySlug } from '@/content/projects';
 import { jose, mariyoli, renato } from '@/content/team';
@@ -45,7 +46,7 @@ export default function Home() {
 
   const featured = homeFeaturedSlugs.map((slug) => {
     const p = projectBySlug(slug)!;
-    const ph = heroPhoto(slug)!;
+    const ph = (featuredUseCover.includes(slug) ? photo(slug) : heroPhoto(slug))!;
     return {
       slug,
       title: p.title,
@@ -71,6 +72,7 @@ export default function Home() {
       <StudioIntro />
       <BusinessAreas />
       <FeaturedGrid items={featured} />
+      <Slogan />
       <Leadership founders={[mariyoli, jose]} team={[renato]} photos={photos} />
       <BrandMarquee brands={clientNames} />
       <Closing />

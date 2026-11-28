@@ -139,6 +139,17 @@ html:has([data-enlaces]) {
 .t-h2 {
   font-size: var(--text-h2);
 }
+/* Titular de sección en una sola línea (desde 640 px; en móvil puede partirse). */
+.t-line {
+  font-size: clamp(1.625rem, 3.5vw, 3.375rem);
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+@media (min-width: 40rem) {
+  .t-line {
+    white-space: nowrap;
+  }
+}
 .t-h3 {
   font-size: var(--text-h3);
   letter-spacing: -0.035em;

@@ -53,10 +53,10 @@ export function PartnerCard({
             </div>
           )}
         </RevealImage>
-        <div className="mt-6 flex items-start justify-between gap-6">
+        <div className="mt-6">
           <div>
             <h3
-              className={`display ${compact ? 'text-[clamp(1.25rem,1.05rem+0.6vw,1.5rem)]' : 'text-[clamp(1.5rem,1.1rem+1.2vw,2.25rem)]'}`}
+              className={`display lg:whitespace-nowrap ${compact ? 'text-[clamp(1.25rem,1.05rem+0.6vw,1.5rem)]' : 'text-[clamp(1.4rem,1rem+1.1vw,2rem)]'}`}
             >
               {member.name}
             </h3>
@@ -71,7 +71,7 @@ export function PartnerCard({
           {hasProfile && (
             <span
               aria-hidden="true"
-              className="label mt-2 shrink-0 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-1"
+              className="label mt-5 inline-block transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-1"
             >
               Ver perfil →
             </span>
