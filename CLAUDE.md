@@ -2,7 +2,7 @@
 
 Sitio institucional de **MD&C Arquitectos** (Medios de Diseño y Construcción S.A.C.), Lima. Next.js (App Router) + TypeScript + Tailwind v4 + GSAP/Lenis. Dominio: `https://www.mdc-arquitectos.com`. Idioma: español (`es-PE`). Desarrollo por devhorses (crédito en el footer).
 
-## Estado (2026-11-27)
+## Estado (2026-11-28)
 **Rediseño según las directrices de la clienta** (`MDC_Directrices_Finales_Devhorses.docx` + maqueta HTML, 2026-11-26), aplicado sobre `main`. **La versión anterior está en la rama `version-actual-2026-11-26`** (diseño Inter Tight/Instrument Serif, paleta roja, portada rotativa): para volver a ella, `git checkout version-actual-2026-11-26`.
 - **Visual**: paleta de la clienta (`--color-ink #191919`, `bone #F8F7F4`, `bone-2 #DEDAD4`, `topo #8A8177`, `graphite #4B4B4B`; el rojo solo queda en el logo; errores con `danger`), tipografía **Manrope** (sin serif), escala H1 36–72 px, `.shell` de 1320 px.
 - **Navegación**: Inicio / El estudio / Servicios / Proyectos / Clientes (nueva, `/clientes`) / Contacto, con botón "Conversemos". Menú visible en escritorio y overlay en móvil. `nav` en `site.ts`.
@@ -17,6 +17,17 @@ Sitio institucional de **MD&C Arquitectos** (Medios de Diseño y Construcción S
 - **Google Search Console** (2026-11-27): propiedad de dominio verificada con TXT en Yachay y sitemap enviado (`/sitemap.xml`). `/estudio` ya figura indexada (versión previa al rediseño); conviene "Probar URL publicada" y "Solicitar indexación" en `/`, `/estudio`, `/servicios`, `/proyectos` y `/clientes`. El favicon y el título nuevos tardan días o semanas en reflejarse en Google. Favicon servido: `favicon.ico` 48×48, `icon.svg` y `apple-icon.png` (todos en `src/app/`).
 - **Tarjeta de presentación digital de Mariyoli**: su QR apunta a `https://www.mdc-arquitectos.com/enlaces` (verificado). Muestra tres servicios (Diseño comercial, Diseño interior, Gestión y ejecución de obra); "diseño interior" no es una de las 8 especialidades de `serviceCatalog` (solo aparece en el texto del área comercial y en su perfil): preguntar a la clienta si quiere tarjeta propia.
 - Se eliminaron los componentes antiguos del inicio (Hero rotativo, Intro, ServicesSection, Stats, FeaturedStrip, MariyoliBlock).
+
+**Ajustes de la clienta sobre el rediseño (2026-11-28)**:
+- **Cargos**: Mariyoli = "Arquitectura comercial y corporativa"; José = "Arquitectura y desarrollo inmobiliario" (`headline` en `team.ts`). Las secciones de proyectos de sus perfiles usan esos mismos títulos (`projectsTitle`) y filtran por estudio (`projectsBy`). Mariyoli: Especialidades = "Arquitectura comercial · Gestión integral de proyectos"; su CV se abre en pestaña nueva (**sin descarga**, botón "Ver CV").
+- **Títulos en una línea**: clases `.t-line` (≥640 px) y `.t-line-long` (≥1024 px, para titulares largos) en `globals.css`, con `white-space: nowrap`; en móvil pueden partirse. Aplicadas a los h2 del inicio y de `/estudio`. Si se cambia un titular largo, comprobar que no desborda.
+- **Inicio**: "El estudio" con titular "Dos grandes trayectorias. Una visión que trasciende." (negrita), tres párrafos, "Diseñamos con visión. Construimos con propósito." y botón "Conoce nuestro estudio" (`studioIntro` en `home.ts`). Áreas de negocio con titular "Arquitectura que potencia negocios y transforma ciudades.", dos columnas con descripción, alcance y "Explorar proyectos", cierre "De la visión a la realidad." (`areas`). `/estudio` conserva su texto largo propio.
+- **Destacados** (`homeFeaturedSlugs`): fila 1 = Indian Puruchuco, Oficinas Porta | Los Ciruelos, Casa Asia Golf; fila 2 = Starbucks Cayma, Topitop Mall del Sur | Multifamiliar Colonial, Cibertec. Las dos columnas de la izquierda son comercial/corporativo y las dos de la derecha, inmobiliario. `featuredUseCover` lista los que usan su primera foto en vez de la foto de pantalla completa. Altavista salió de los destacados (su foto solo mostraba un muro).
+- **Fotos de Pepe**: casi todas las que la clienta señaló ya eran la primera foto del proyecto (las capturas que envió miden ~590 px y las del sitio son mayores, así que no se reemplazaron). Se reordenó Casa Asia Golf (fachada primero) y Los Ciruelos, y se añadieron fotos recortadas de capturas: piscina de Casa Asia Golf, edificio completo de Altavista (muy pequeña, ~254 px de origen: pedir el original) y vista aérea de Multifamiliar Colonial.
+- **Eslogan**: sección `home/Slogan.tsx` (negro carbón, "Diseñamos identidad. Construimos valor.", texto de `slogan` en `home.ts`), entre destacados y dirección.
+- **Equipo**: Renato con tarjeta del mismo tamaño que los fundadores (en el inicio y en `/estudio`); nombres en una línea desde 1024 px.
+- **Footer** sin teléfonos de WhatsApp (solo correos por área y redes). **Cursor**: punto rojo (`#c8102e`) con borde blanco, visible sobre fondos claros.
+- La clienta también envió una lista de directrices (titulares más pesados, fondos blanco/carbón alternados, dos divisiones con protagonismo, eslogan imponente); el rediseño y el eslogan nuevo la cubren en lo principal.
 
 Lo siguiente describe el estado previo al rediseño (se conserva como referencia):
 **El sitio está en producción** y el formulario de contacto funciona de punta a punta. Fases 0–6 completas (auditoría, base, imágenes y contenido, home, proyectos, estudio/servicios/contacto, pulido SEO/OG/404/redirecciones/rendimiento). Lighthouse móvil: Accesibilidad/Buenas prácticas/SEO 100, Rendimiento 85–100.
@@ -81,7 +92,8 @@ npm run dev
 9. **Hoja de vida de Renato** (la clienta la enviará): crear su perfil con `bio`, cargo y `cv`.
 10. **Edificio con letrero "Ferrini"** (foto enviada el 2026-11-26): falta saber a qué proyecto pertenece; no está publicado.
 11. Foto Denim de Topitop enviada sin nombre (no usada); fotos reales de Explorer (hoy es una recreación 3D) y originales de mayor resolución para portada y Andean.
-12. Preguntar a la clienta si en `/proyectos` quiere dos encabezados separados ("MD&C" y "Canales Arquitectos") o solo retail en el perfil de Mariyoli.
+12. Confirmar con la clienta si en `/proyectos` quiere encabezados separados "MD&C" y "Canales Arquitectos" (hoy hay filtro por estudio) y si `/estudio` debe usar el mismo texto nuevo del inicio.
+13. Originales de las fotos de Pepe y de Altavista (las capturas son de baja resolución) y fotos reales de Explorer (hoy es un render).
 
 ## Archivos locales que NO están en el repo (a propósito)
 `.raw/` (materiales fuente), `docs/` (notas internas de auditoría), `qr/` (QR de /enlaces en PNG y SVG), `.env.local` (claves), `.claude/` (configuración local). Si trabajas en otro equipo y necesitas regenerar imágenes, copia la carpeta de originales (se sincroniza por OneDrive) y define `CURATED_DIR` si usas la selección curada. Las variables de producción viven en Vercel, no en el repo.
