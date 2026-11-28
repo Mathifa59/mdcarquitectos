@@ -72,6 +72,17 @@ export const homeFeaturedSlugs = [
   'cibertec-san-juan-de-lurigancho',
 ] as const;
 
+export const featured = {
+  label: '03 / Proyectos destacados',
+  title: 'Nuestra trayectoria habla por nosotros.',
+  paragraphs: [
+    'Cada proyecto refleja nuestra capacidad para interpretar necesidades, desarrollar soluciones arquitectónicas y materializar espacios con identidad, funcionalidad y visión de futuro.',
+    'Desde arquitectura comercial y corporativa hasta grandes desarrollos inmobiliarios, nuestro portafolio refleja la diversidad, experiencia y capacidad de gestión de nuestra firma.',
+  ],
+  tagline: 'Distintas escalas. Diferentes desafíos. Un mismo compromiso con la excelencia.',
+  cta: 'Explora nuestros proyectos',
+} as const;
+
 /** Destacados que usan su primera foto (portada) en vez de la mejor foto de pantalla completa. */
 export const featuredUseCover: readonly string[] = ['multifamiliar-colonial-cissac', 'casa-asia-golf'];
 

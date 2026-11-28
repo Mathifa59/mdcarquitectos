@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { TransitionLink } from '../TransitionLink';
 import { Rule } from '../Rule';
 import { SplitReveal } from '../SplitReveal';
+import { featured } from '@/content/home';
 
 export type FeaturedItem = {
   slug: string;
@@ -19,14 +20,27 @@ export function FeaturedGrid({ items }: { items: FeaturedItem[] }) {
       <div className="shell">
         <Rule />
         <div className="grid-12 mt-10 gap-y-6 sm:mt-14">
-          <p className="label text-stone col-span-12">03 / Proyectos destacados</p>
+          <p className="label text-stone col-span-12">{featured.label}</p>
           <h2 className="display t-line col-span-12">
             <SplitReveal as="span" className="block">
-              Arquitectura que genera valor.
+              {featured.title}
             </SplitReveal>
           </h2>
         </div>
-        <ul className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-6 md:grid-cols-2 md:gap-12">
+          {featured.paragraphs.map((p) => (
+            <p
+              key={p.slice(0, 24)}
+              className="text-ink/80 text-[clamp(1.0625rem,0.98rem+0.4vw,1.25rem)] leading-relaxed"
+            >
+              {p}
+            </p>
+          ))}
+        </div>
+        <p className="display mt-8 text-[clamp(1.25rem,1rem+1vw,1.875rem)] font-extrabold">
+          {featured.tagline}
+        </p>
+        <ul className="mt-14 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((p) => (
             <li key={p.slug}>
               <TransitionLink
@@ -58,7 +72,7 @@ export function FeaturedGrid({ items }: { items: FeaturedItem[] }) {
           data-cursor="link"
           className="label bg-ink text-bone hover:bg-graphite mt-14 inline-flex items-center rounded-full px-8 py-5 transition-colors duration-500"
         >
-          Ver portafolio completo
+          {featured.cta} ↗
         </TransitionLink>
       </div>
     </section>
