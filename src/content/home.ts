@@ -25,32 +25,37 @@ export const heroPair = [
 
 export const studioIntro = {
   label: '01 / El estudio',
-  title: 'Dos trayectorias. Una visión compartida.',
-  text: 'MD&C ARQUITECTOS nace de la unión estratégica de MDC Arquitectos y Canales Arquitectos. Integramos la experiencia en arquitectura comercial y corporativa con una sólida trayectoria en arquitectura, urbanismo y desarrollo inmobiliario. Dos equipos complementarios, una visión compartida: crear proyectos que aporten valor a las personas, a los negocios y a la ciudad.',
-  more: [
-    'Acompañamos a nuestros clientes desde la evaluación de una oportunidad y la conceptualización hasta el desarrollo técnico, la gestión y la ejecución, según el alcance de cada encargo. Nuestro enfoque combina identidad, funcionalidad, calidad arquitectónica y una gestión responsable de la inversión.',
-    'Creemos en una arquitectura que trasciende la forma: fortalece la identidad de las marcas, optimiza el uso de los recursos y contribuye a mejorar la calidad de los espacios que habitamos.',
+  title: 'Dos grandes trayectorias. Una visión que trasciende.',
+  paragraphs: [
+    'MD&C ARQUITECTOS nace de la unión estratégica de MDC Arquitectos y Canales Arquitectos, dos firmas que integran experiencia, talento y liderazgo en el desarrollo de proyectos arquitectónicos.',
+    'Fusionamos nuestra especialización en arquitectura comercial, retail y corporativa con una sólida trayectoria en arquitectura residencial, urbanismo y desarrollo inmobiliario.',
+    'Con una visión integral del diseño, la gestión y la ejecución, transformamos cada proyecto en una oportunidad para potenciar negocios, generar valor inmobiliario y construir espacios con identidad y carácter.',
   ],
+  tagline: 'Diseñamos con visión. Construimos con propósito.',
+  cta: 'Conoce nuestro estudio',
 } as const;
 
 export const areas = {
   label: '02 / Áreas de negocio',
-  title: 'Dos especialidades. Una solución integral.',
+  title: 'Arquitectura que potencia negocios y transforma ciudades.',
   items: [
     {
       title: 'Arquitectura comercial y corporativa',
-      text: 'Retail, oficinas, gastronomía e interiorismo.',
+      text: 'Diseñamos y ejecutamos espacios que fortalecen marcas, potencian negocios y transforman experiencias.',
+      scope: 'Retail · Oficinas · Gastronomía · Interiorismo',
       href: '/proyectos?categoria=retail',
-      projectsLabel: 'Ver proyectos comerciales',
+      projectsLabel: 'Explorar proyectos',
     },
     {
       title: 'Arquitectura y desarrollo inmobiliario',
-      text: 'Vivienda, edificios, urbanismo y educación.',
+      text: 'Desarrollamos proyectos que generan valor inmobiliario, transforman el entorno y contribuyen al crecimiento de las ciudades.',
+      scope: 'Vivienda · Edificios · Urbanismo · Educación',
       href: '/proyectos?categoria=inmobiliario',
-      projectsLabel: 'Ver proyectos inmobiliarios',
+      projectsLabel: 'Explorar proyectos',
     },
   ],
-  transversal: 'Consultoría · Gerencia de proyectos · Construcción',
+  transversal: 'Diseño · Consultoría · Gerencia de proyectos · Construcción',
+  closing: 'De la visión a la realidad.',
 } as const;
 
 /** Ocho proyectos destacados: cuatro de cada trayectoria, intercalados (orden de la clienta). */

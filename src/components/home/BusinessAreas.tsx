@@ -8,7 +8,7 @@ export function BusinessAreas() {
     <section data-header-theme="dark" className="bg-ink text-bone py-[clamp(4.5rem,9vw,8rem)]">
       <div className="shell">
         <p className="label text-bone/60">{areas.label}</p>
-        <h2 className="display t-line mt-6">
+        <h2 className="display t-line-long mt-6 font-extrabold">
           <SplitReveal as="span" className="block">
             {areas.title}
           </SplitReveal>
@@ -18,7 +18,8 @@ export function BusinessAreas() {
             <article key={a.title} className="border-bone/20 border-t pt-6">
               <p className="label text-bone/50">{String(i + 1).padStart(2, '0')}</p>
               <h3 className="display mt-4 text-[clamp(1.5rem,1.1rem+1.3vw,2.25rem)]">{a.title}</h3>
-              <p className="text-bone/75 mt-3 max-w-[34ch]">{a.text}</p>
+              <p className="text-bone/75 mt-3 max-w-[40ch]">{a.text}</p>
+              <p className="label text-bone/60 mt-5">{a.scope}</p>
               <TransitionLink
                 href={a.href}
                 data-cursor="link"
@@ -29,7 +30,10 @@ export function BusinessAreas() {
             </article>
           ))}
         </div>
-        <div className="border-bone/20 mt-12 flex flex-wrap items-center justify-between gap-6 border-t pt-8">
+        <p className="display mt-14 text-[clamp(1.5rem,1.1rem+1.5vw,2.5rem)] font-extrabold">
+          {areas.closing}
+        </p>
+        <div className="border-bone/20 mt-8 flex flex-wrap items-center justify-between gap-6 border-t pt-8">
           <p className="label text-bone/80">{areas.transversal}</p>
           <TransitionLink
             href="/servicios"

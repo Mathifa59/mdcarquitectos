@@ -150,6 +150,17 @@ html:has([data-enlaces]) {
     white-space: nowrap;
   }
 }
+/* Titular largo: una línea solo en escritorio (≥1024 px). */
+.t-line-long {
+  font-size: clamp(1.625rem, 2.7vw, 2.9rem);
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+@media (min-width: 64rem) {
+  .t-line-long {
+    white-space: nowrap;
+  }
+}
 .t-h3 {
   font-size: var(--text-h3);
   letter-spacing: -0.035em;
