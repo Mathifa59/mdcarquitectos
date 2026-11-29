@@ -1,5 +1,5 @@
-import Image from 'next/image';
 import { TransitionLink } from '../TransitionLink';
+import { PhotoFrame } from '../PhotoFrame';
 import { Rule } from '../Rule';
 import { SplitReveal } from '../SplitReveal';
 import { featured } from '@/content/home';
@@ -13,7 +13,7 @@ export type FeaturedItem = {
   alt: string;
 };
 
-/** Ocho proyectos destacados (cuatro por trayectoria, intercalados). */
+/** Ocho proyectos destacados en cuatro columnas (izquierda comercial/corporativo, derecha inmobiliario). */
 export function FeaturedGrid({ items }: { items: FeaturedItem[] }) {
   return (
     <section className="bg-bone py-[clamp(4.5rem,9vw,8rem)]">
@@ -21,7 +21,10 @@ export function FeaturedGrid({ items }: { items: FeaturedItem[] }) {
         <Rule />
         <div className="grid-12 mt-10 gap-y-6 sm:mt-14">
           <p className="label text-stone col-span-12">{featured.label}</p>
-          <h2 className="display t-line col-span-12">
+          <p className="display text-brand-bright col-span-12 text-[clamp(1.125rem,1rem+0.6vw,1.5rem)] font-extrabold">
+            {featured.lead}
+          </p>
+          <h2 className="display t-line col-span-12 font-extrabold">
             <SplitReveal as="span" className="block">
               {featured.title}
             </SplitReveal>
@@ -31,7 +34,7 @@ export function FeaturedGrid({ items }: { items: FeaturedItem[] }) {
           {featured.paragraphs.map((p) => (
             <p
               key={p.slice(0, 24)}
-              className="text-ink/80 text-[clamp(1.0625rem,0.98rem+0.4vw,1.25rem)] leading-relaxed"
+              className="text-ink/85 text-[clamp(1.0625rem,0.98rem+0.4vw,1.25rem)] leading-relaxed"
             >
               {p}
             </p>
@@ -49,18 +52,16 @@ export function FeaturedGrid({ items }: { items: FeaturedItem[] }) {
                 className="group block"
               >
                 <div className="bg-bone-2 relative aspect-[4/3] overflow-hidden">
-                  <Image
+                  <PhotoFrame
                     src={p.src}
+                    blur={p.blur}
                     alt={p.alt}
-                    fill
                     sizes="(min-width: 1024px) 22vw, (min-width: 640px) 46vw, 92vw"
-                    placeholder="blur"
-                    blurDataURL={p.blur}
-                    className="object-cover transition-transform duration-[1400ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.05]"
+                    imgClassName="transition-transform duration-[1400ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
                   />
                 </div>
                 <p className="label text-stone mt-4">{p.meta}</p>
-                <h3 className="display mt-2 text-[clamp(1.125rem,1rem+0.5vw,1.375rem)] leading-tight">
+                <h3 className="display mt-2 text-[clamp(1.125rem,1rem+0.5vw,1.375rem)] leading-tight font-extrabold">
                   {p.title}
                 </h3>
               </TransitionLink>

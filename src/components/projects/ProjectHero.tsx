@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import { PhotoFrame } from '../PhotoFrame';
 import { useRef } from 'react';
 import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from '@/lib/gsap';
 import { RevealImage } from '../RevealImage';
@@ -62,17 +62,7 @@ export function ProjectHero({ title, categoryLabel, location, year, photo, immer
       >
         <div data-hero-parallax className="absolute inset-0 will-change-transform">
           <div data-kb className="absolute inset-0 will-change-transform">
-            <Image
-              src={photo.src}
-              alt={photo.alt}
-              fill
-              priority
-              fetchPriority="high"
-              sizes="100vw"
-              placeholder="blur"
-              blurDataURL={photo.blur}
-              className="object-cover"
-            />
+            <PhotoFrame src={photo.src} blur={photo.blur} alt={photo.alt} sizes="100vw" priority />
           </div>
         </div>
         <div className="from-ink/85 via-ink/15 to-ink/45 absolute inset-0 bg-gradient-to-t" />
@@ -131,16 +121,12 @@ export function ProjectHero({ title, categoryLabel, location, year, photo, immer
         <div className="col-span-12 lg:col-span-7">
           <RevealImage className="aspect-[4/3] w-full" delay={0.3}>
             <div data-kb className="absolute inset-0 will-change-transform">
-              <Image
+              <PhotoFrame
                 src={photo.src}
+                blur={photo.blur}
                 alt={photo.alt}
-                fill
-                priority
-                fetchPriority="high"
                 sizes="(min-width: 1024px) 58vw, 100vw"
-                placeholder="blur"
-                blurDataURL={photo.blur}
-                className="object-cover"
+                priority
               />
             </div>
           </RevealImage>

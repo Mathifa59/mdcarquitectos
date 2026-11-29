@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import dynamic from 'next/dynamic';
-import { PageHero } from '@/components/PageHero';
+import { PhotoFrame } from '@/components/PhotoFrame';
 import { Rule } from '@/components/Rule';
 import { SplitReveal } from '@/components/SplitReveal';
 import { PartnerCard } from '@/components/studio/PartnerCard';
+import { StudioHero } from '@/components/studio/StudioHero';
 import { heroPhoto, photo } from '@/content/images';
-import { about, team as teamText } from '@/content/studio';
+import { projectBySlug } from '@/content/projects';
+import { approach, brandStatement, team as teamText } from '@/content/studio';
 import { jose, mariyoli, renato } from '@/content/team';
 import { pageMeta } from '@/lib/seo';
 
@@ -19,47 +21,122 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default function EstudioPage() {
-  const hero = heroPhoto('oficinas-porta')!;
-  const [lead, ...rest] = about.paragraphs;
   const ph = (key?: string) => {
     const p = key ? photo(key) : undefined;
     return p ? { src: p.src, blur: p.blur } : undefined;
   };
+  const altOf = (slug: string) => {
+    const p = projectBySlug(slug)!;
+    return `${p.title}, proyecto de MD&C Arquitectos${p.location ? ` en ${p.location}` : ''}`;
+  };
+  // Hero: una foto por trayectoria, completas (sin recorte).
+  const left = photo('new-balance')!; // New Balance · Jockey Plaza (fachada)
+  const right = photo('la-perla')!; // Edificio La Perla
+  const side = heroPhoto('las-flores') ?? photo('las-flores')!;
 
   return (
     <>
-      <PageHero
-        label={about.label}
-        title={about.title}
-        image={{
-          src: hero.src,
-          blur: hero.blur,
-          alt: 'Oficinas Porta, proyecto de MD&C Arquitectos',
-        }}
+      <StudioHero
+        photos={[
+          {
+            src: left.src,
+            blur: left.blur,
+            alt: altOf('new-balance'),
+            area: 'Arquitectura comercial y corporativa',
+            project: 'New Balance · Jockey Plaza',
+          },
+          {
+            src: right.src,
+            blur: right.blur,
+            alt: altOf('la-perla'),
+            area: 'Arquitectura y desarrollo inmobiliario',
+            project: 'Edificio La Perla',
+          },
+        ]}
       />
 
-      {/* Texto institucional */}
+      {/* Nuestro enfoque */}
       <section className="bg-bone py-[clamp(4.5rem,9vw,8rem)]">
-        <div className="shell grid-12 gap-y-12">
-          <p className="label text-stone col-span-12 lg:col-span-3">Nuestro enfoque</p>
-          <div className="col-span-12 lg:col-span-8 lg:col-start-5">
-            <p className="t-lead max-w-[34ch]">
-              <SplitReveal as="span" className="block">
-                {lead}
-              </SplitReveal>
-            </p>
-            <div className="text-ink/80 mt-12 max-w-[58ch] space-y-6 text-[1.0625rem] leading-relaxed">
-              {rest.map((p) => (
-                <p key={p.slice(0, 24)}>{p}</p>
-              ))}
+        <div className="shell">
+          <div className="grid-12 gap-y-12">
+            <div className="col-span-12 lg:col-span-5">
+              <div className="lg:sticky lg:top-28">
+                <div className="bg-bone-2 relative aspect-[4/5] w-full overflow-hidden">
+                  <PhotoFrame
+                    src={side.src}
+                    blur={side.blur}
+                    alt={altOf('las-flores')}
+                    sizes="(min-width: 1024px) 40vw, 92vw"
+                  />
+                </div>
+                <p className="label text-stone mt-4">Las Flores · Canales Arquitectos</p>
+              </div>
             </div>
-            <div className="border-ink/15 mt-14 border-t pt-8">
-              <p className="label">{about.signature}</p>
-              <p className="serif text-graphite mt-4 text-[clamp(1.5rem,1.1rem+1.6vw,2.5rem)] leading-tight">
-                {about.slogan}
+
+            <div className="col-span-12 lg:col-span-7">
+              <p className="label text-stone flex items-center gap-4">
+                <span aria-hidden="true" className="bg-brand-bright h-0.5 w-10" />
+                {approach.label}
+              </p>
+              <h2 className="display mt-6 max-w-[18ch] text-[clamp(2.1rem,1.2rem+3.4vw,4.25rem)] leading-[1.02] font-extrabold">
+                <SplitReveal as="span" className="block">
+                  {approach.headline}
+                </SplitReveal>
+              </h2>
+
+              <div className="mt-12 grid gap-x-10 gap-y-9 sm:grid-cols-2">
+                {approach.blocks.map((b) => (
+                  <div key={b.slice(0, 24)}>
+                    <span aria-hidden="true" className="bg-brand-bright mb-4 block h-0.5 w-8" />
+                    <p className="text-ink/90 text-[1.0625rem] leading-relaxed">{b}</p>
+                  </div>
+                ))}
+              </div>
+
+              <p className="display mt-14 max-w-[24ch] text-[clamp(1.5rem,1.1rem+1.6vw,2.5rem)] leading-tight font-extrabold">
+                {approach.closing}
               </p>
             </div>
           </div>
+
+          {/* Cuatro pilares */}
+          <ol className="border-ink/20 mt-[clamp(3.5rem,7vw,6rem)] grid border-t sm:grid-cols-2 lg:grid-cols-4">
+            {approach.pillars.map((p, i) => (
+              <li
+                key={p.title}
+                className="border-ink/15 border-b py-8 sm:px-6 sm:first:pl-0 lg:border-r lg:border-b-0 lg:last:border-r-0 lg:last:pr-0"
+              >
+                <p className="display text-brand-bright text-[clamp(1.75rem,1.3rem+1.3vw,2.75rem)] leading-none font-extrabold">
+                  {String(i + 1).padStart(2, '0')}
+                </p>
+                <h3 className="display mt-5 text-[clamp(1.25rem,1.05rem+0.7vw,1.75rem)] leading-tight font-extrabold">
+                  {p.title}
+                </h3>
+                <p className="text-ink/80 mt-3 max-w-[30ch] leading-relaxed">{p.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Declaración de marca */}
+      <section
+        data-header-theme="dark"
+        aria-label="Declaración de marca"
+        className="bg-ink text-bone py-[clamp(5rem,11vw,10rem)]"
+      >
+        <div className="shell">
+          <p className="label text-bone/70 mb-10 tracking-[0.55em] whitespace-pre-wrap sm:mb-14">
+            {brandStatement.wordmark}
+          </p>
+          <p className="text-[clamp(2.1rem,0.9rem+5.4vw,6.5rem)] leading-[1] font-extrabold tracking-[-0.045em]">
+            {brandStatement.lines.map((l) => (
+              <span key={l} className="block">
+                {l}
+              </span>
+            ))}
+          </p>
+          <p className="label text-brand-bright mt-12 sm:mt-16">{brandStatement.tagline}</p>
         </div>
       </section>
 
@@ -69,7 +146,7 @@ export default function EstudioPage() {
           <Rule />
           <div className="grid-12 mt-10 gap-y-8 sm:mt-14">
             <p className="label text-stone col-span-12">{teamText.label}</p>
-            <h2 className="display t-line col-span-12">
+            <h2 className="display t-line col-span-12 font-extrabold">
               <SplitReveal as="span" className="block">
                 {teamText.title}
               </SplitReveal>

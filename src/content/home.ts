@@ -54,7 +54,8 @@ export const areas = {
       projectsLabel: 'Explorar proyectos',
     },
   ],
-  transversal: 'Diseño · Consultoría · Gerencia de proyectos · Construcción',
+  /** Línea inferior; el último término (Construcción) se resalta. */
+  transversalItems: ['Diseño', 'Consultoría', 'Gerencia de proyectos', 'Construcción'],
   closing: 'De la visión a la realidad.',
 } as const;
 
@@ -74,6 +75,7 @@ export const homeFeaturedSlugs = [
 
 export const featured = {
   label: '03 / Proyectos destacados',
+  lead: 'La experiencia se demuestra con obras.',
   title: 'Nuestra trayectoria habla por nosotros.',
   paragraphs: [
     'Cada proyecto refleja nuestra capacidad para interpretar necesidades, desarrollar soluciones arquitectónicas y materializar espacios con identidad, funcionalidad y visión de futuro.',

@@ -133,76 +133,174 @@ export const services: Service[] = [
 export const serviceBySlug = (slug: string) => services.find((s) => s.slug === slug);
 
 /**
- * Las ocho especialidades de servicio (directrices 2026-11-26), con los textos definitivos de la clienta.
- * `detail` enlaza a la página de servicio ya existente (3 líneas con subservicios); el resto se presenta
- * en /servicios con ancla propia. `category` lleva al portafolio filtrado; `tipo` preselecciona el formulario.
+ * Las nueve especialidades de servicio (2026-11-28), con los textos de la clienta. Las tres últimas
+ * (consultoría, gerencia y construcción) son servicios principales, no complementarios: MD&C también
+ * actúa como contratista principal. `detail` enlaza a la ficha del servicio (solo las 3 líneas que ya la
+ * tienen); `category` lleva al portafolio filtrado; `tipo` preselecciona el formulario de contacto;
+ * `photo` es la foto panorámica de un proyecto propio (clave de images.json y posición).
  */
 export type ServiceCard = {
   id: string;
   title: string;
-  text: string;
+  /** Un párrafo por elemento. */
+  paragraphs: string[];
   detail?: string;
   category?:
     'retail' | 'inmobiliario' | 'corporativa' | 'residencial' | 'gastronomica' | 'educacion';
   tipo: string;
+  photo: { key: string; index: number; project: string };
 };
 
 export const serviceCatalog: ServiceCard[] = [
   {
     id: 'arquitectura-comercial-retail',
     title: 'Arquitectura comercial y retail',
-    text: 'Diseñamos espacios que fortalecen la identidad de las marcas y mejoran la experiencia de compra. Desarrollamos conceptos, distribución comercial, store planning, visual merchandising, diseño de tiendas, showrooms e implementación.',
+    paragraphs: [
+      'Diseñamos y ejecutamos espacios comerciales que fortalecen la identidad de las marcas, potencian su posicionamiento y optimizan la experiencia de compra.',
+      'Desarrollamos conceptos comerciales, store planning, visual merchandising, tiendas, showrooms e implementaciones integrales, alineando el diseño arquitectónico con los objetivos comerciales de cada cliente.',
+    ],
     detail: 'arquitectura-retail',
     category: 'retail',
     tipo: 'Retail',
+    photo: { key: 'andean-inkalpaca-mall-aventura-arequipa', index: 1, project: 'Andean · Mall Aventura Plaza' },
   },
   {
     id: 'desarrollo-inmobiliario-urbanismo',
     title: 'Desarrollo inmobiliario y urbanismo',
-    text: 'Evaluamos el potencial de terrenos y desarrollamos propuestas de arquitectura para conjuntos habitacionales, multifamiliares, condominios y habilitaciones urbanas. Integramos estudios de cabida, factibilidad y criterios de eficiencia y valor inmobiliario.',
+    paragraphs: [
+      'Transformamos el potencial de un terreno en oportunidades de desarrollo inmobiliario mediante propuestas arquitectónicas estratégicas, funcionales y económicamente viables.',
+      'Desarrollamos estudios de cabida, factibilidad, conjuntos habitacionales, edificios multifamiliares, condominios y habilitaciones urbanas, buscando maximizar el valor de la inversión.',
+    ],
     category: 'inmobiliario',
     tipo: 'Inmobiliario',
+    photo: { key: 'residencial-los-ciruelos', index: 0, project: 'Residencial Los Ciruelos' },
   },
   {
     id: 'arquitectura-corporativa',
     title: 'Arquitectura corporativa',
-    text: 'Diseñamos oficinas, sedes empresariales y espacios de trabajo que expresan la cultura de cada organización y responden a sus necesidades de operación.',
+    paragraphs: [
+      'Diseñamos espacios de trabajo que proyectan la identidad empresarial, promueven la productividad y responden a las nuevas dinámicas laborales.',
+      'Desarrollamos e implementamos oficinas, sedes corporativas y edificios empresariales, integrando funcionalidad, tecnología, confort y eficiencia espacial.',
+    ],
     detail: 'arquitectura-corporativa',
     category: 'corporativa',
     tipo: 'Corporativo',
+    photo: { key: 'oficinas-porta', index: 0, project: 'Oficinas Porta' },
   },
   {
     id: 'arquitectura-residencial',
     title: 'Arquitectura residencial',
-    text: 'Proyectamos viviendas, casas de playa y condominios con especial atención al confort, la relación con el entorno y la calidad espacial.',
+    paragraphs: [
+      'Concebimos espacios habitacionales con identidad propia, donde el diseño, la calidad espacial y la relación con el entorno se convierten en protagonistas.',
+      'Desarrollamos viviendas unifamiliares, residencias exclusivas, casas de playa y condominios, cuidando cada detalle arquitectónico y constructivo.',
+    ],
     category: 'residencial',
     tipo: 'Residencial',
+    photo: { key: 'casa-asia-golf', index: 0, project: 'Casa Asia Golf' },
   },
   {
     id: 'arquitectura-gastronomica',
     title: 'Arquitectura gastronómica',
-    text: 'Creamos espacios para restaurantes, cafeterías y cadenas gastronómicas, integrando identidad de marca, experiencia del cliente, flujos y requerimientos operativos.',
+    paragraphs: [
+      'Creamos espacios gastronómicos con personalidad, capaces de transmitir la esencia de cada marca y generar experiencias memorables.',
+      'Diseñamos e implementamos restaurantes, cafeterías y cadenas gastronómicas, integrando estética, funcionalidad, distribución estratégica y eficiencia operativa.',
+    ],
     detail: 'arquitectura-gastronomica',
     category: 'gastronomica',
     tipo: 'Gastronómico',
+    photo: { key: 'starbucks-cayma', index: 0, project: 'Starbucks · Cayma' },
   },
   {
     id: 'arquitectura-educativa-institucional',
     title: 'Arquitectura educativa e institucional',
-    text: 'Desarrollamos proyectos para instituciones educativas y organizaciones, considerando funcionalidad, flexibilidad, accesibilidad y necesidades de sus usuarios.',
+    paragraphs: [
+      'Desarrollamos espacios que favorecen el aprendizaje, la interacción y el bienestar de sus usuarios.',
+      'Proyectamos infraestructura educativa e institucional bajo criterios de innovación, flexibilidad, accesibilidad, seguridad y eficiencia funcional, respondiendo a las necesidades presentes y futuras de cada organización.',
+    ],
     category: 'educacion',
     tipo: 'Educativo',
+    photo: { key: 'cibertec-san-juan-de-lurigancho', index: 0, project: 'Cibertec · San Juan de Lurigancho' },
   },
   {
-    id: 'consultoria-gerencia-proyectos',
-    title: 'Consultoría y gerencia de proyectos',
-    text: 'Asesoramos en la definición del alcance, estudios preliminares, coordinación de especialidades, planificación, presupuestos, cronogramas y supervisión.',
+    id: 'consultoria-asesoria-tecnica',
+    title: 'Consultoría y asesoría técnica',
+    paragraphs: [
+      'Brindamos asesoramiento especializado para la toma de decisiones arquitectónicas, técnicas e inmobiliarias, evaluando oportunidades, restricciones normativas, viabilidad y optimización de recursos.',
+    ],
     tipo: 'Otro',
+    photo: { key: 'divemotor-oficina-y-showroom', index: 0, project: 'Oficina y showroom Divemotor' },
   },
   {
-    id: 'construccion-implementacion',
-    title: 'Construcción e implementación',
-    text: 'Ejecutamos remodelaciones, acondicionamientos e implementaciones con coordinación de equipos, control de calidad y seguimiento del presupuesto y del cronograma. Ofrecemos entregas llave en mano cuando el contrato lo contempla.',
+    id: 'gerencia-supervision-proyectos',
+    title: 'Gerencia y supervisión de proyectos',
+    paragraphs: [
+      'Lideramos la planificación, coordinación y control integral de proyectos, gestionando presupuestos, cronogramas, especialidades técnicas y estándares de calidad, con el objetivo de proteger la inversión de nuestros clientes.',
+    ],
     tipo: 'Otro',
+    photo: { key: 'hero/procesos-constructivos', index: 1, project: 'Equipo MD&C en obra' },
+  },
+  {
+    id: 'construccion-implementacion-integral',
+    title: 'Construcción e implementación integral',
+    paragraphs: [
+      'Asumimos el rol de contratista principal, gestionando y ejecutando obras de arquitectura, remodelación e implementación integral.',
+      'Coordinamos equipos multidisciplinarios, especialidades, proveedores y procesos constructivos, bajo criterios de calidad, seguridad, cumplimiento de plazos y control presupuestal.',
+      'Desarrollamos proyectos llave en mano, de acuerdo con los requerimientos y alcance de cada cliente.',
+    ],
+    tipo: 'Otro',
+    photo: { key: 'hero/procesos-constructivos', index: 0, project: 'Procesos constructivos' },
   },
 ];
+
+/** Hero de /servicios (2026-11-28): texto de la clienta y secuencia de fotos panorámicas. */
+export const servicesHero = {
+  label: '02 / Servicios',
+  lines: ['Diseñamos con visión.', 'Gestionamos con precisión.', 'Construimos con excelencia.'],
+  lead: 'Integramos arquitectura, ingeniería, gerencia de proyectos y construcción, desarrollando soluciones que optimizan la inversión, potencian los negocios y responden a las exigencias de cada proyecto.',
+  tagline: 'De la conceptualización a la entrega final',
+  /** `key`/`index` apuntan a images.json. La foto de ejecución de obra 02 (640 px) no se usa por su baja resolución. */
+  slides: [
+    {
+      key: 'hero/svc-comercial',
+      index: 0,
+      label: 'Arquitectura comercial y retail',
+      project: 'Andean · Mall Aventura Plaza',
+      alt: 'Tienda Andean en Mall Aventura Plaza, proyecto de MD&C Arquitectos',
+    },
+    {
+      key: 'hero/svc-corporativa',
+      index: 0,
+      label: 'Arquitectura corporativa',
+      project: 'Oficinas Porta',
+      alt: 'Oficinas Porta, proyecto de MD&C Arquitectos',
+    },
+    {
+      key: 'habilitacion-urbana-la-victoria',
+      index: 1,
+      label: 'Desarrollo inmobiliario',
+      project: 'Habilitación Urbana La Victoria',
+      alt: 'Habilitación urbana con áreas verdes, proyecto de Canales Arquitectos',
+    },
+    {
+      key: 'hero/svc-obra-retail',
+      index: 0,
+      label: 'Ejecución de obras retail',
+      project: 'Porta Pro',
+      alt: 'Tienda Porta Pro ejecutada por MD&C Arquitectos',
+    },
+    {
+      key: 'hero/svc-procesos',
+      index: 0,
+      label: 'Procesos constructivos',
+      project: 'Obra de MD&C',
+      alt: 'Personal de MD&C Arquitectos en una obra de acondicionamiento',
+    },
+    {
+      key: 'hero/svc-procesos',
+      index: 1,
+      label: 'Procesos constructivos',
+      project: 'Equipo MD&C en obra',
+      alt: 'Equipo de MD&C Arquitectos colocando un cerramiento en obra',
+    },
+  ],
+} as const;

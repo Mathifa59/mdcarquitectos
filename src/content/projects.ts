@@ -184,7 +184,7 @@ const mdcProjects: Project[] = [
     category: 'gastronomica',
     location: 'Lima',
     year: '2019',
-    scope: [IMPL],
+    scope: ['Remodelación'], // CV 2026
     sites: [
       { name: 'C.C. Centro Cívico, Lima', year: '2019' },
       { name: 'C.C. Primavera, Lima', year: '2019' },
@@ -389,9 +389,10 @@ const mdcProjects: Project[] = [
   },
   {
     slug: 'vainsa-innova',
-    title: 'Vainsa Innova',
+    title: 'Vainsa Innova · La Molina',
     client: 'Vainsa Innova',
     category: 'retail',
+    location: 'La Molina, Lima',
     // TODO-CONFIRMAR: el sitio anterior repetía aquí los datos de New Balance; se omiten.
     scope: [LF, ARQ, IMPL],
     order: 29,
@@ -460,8 +461,8 @@ const mdcProjects: Project[] = [
     title: 'Teleticket · Wong y Metro',
     client: 'Teleticket',
     category: 'retail',
-    location: 'Lima · 18 módulos a nivel nacional',
-    year: '2017–2018',
+    location: 'Lima · 18 módulos (Wong y Metro)',
+    year: '2018',
     scope: ['Diseño conceptual y arquitectónico', LF, 'Implementación de módulos'],
     order: 35,
   },
@@ -493,7 +494,7 @@ const mdcProjects: Project[] = [
     title: 'Flora y Fauna',
     client: 'Flora y Fauna',
     category: 'retail',
-    location: 'Av. Aviación, San Borja, Lima',
+    location: 'Av. Aviación, San Borja, Lima y Arequipa',
     year: '2018',
     scope: ['Diseño y fabricación de mobiliario'],
     order: 38,
@@ -515,6 +516,17 @@ const mdcProjects: Project[] = [
     location: 'San Borja, Lima',
     scope: [LF, ARQ, IMPL],
     order: 40,
+  },
+  {
+    // Proyecto nuevo (cambios de la clienta, 2026-11-28). TODO-CONFIRMAR: año.
+    slug: 'color-centro-plaza-lima-norte',
+    title: 'Color Centro · Plaza Lima Norte',
+    client: 'Color Centro',
+    category: 'retail',
+    location: 'C.C. Plaza Lima Norte, Lima',
+    areaM2: 120,
+    scope: [LF, 'Desarrollo del proyecto arquitectónico', IMPL],
+    order: 41,
   },
 ];
 

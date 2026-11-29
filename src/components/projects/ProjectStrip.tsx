@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import { PhotoFrame } from '../PhotoFrame';
 import { useRef } from 'react';
 import { Draggable } from 'gsap/Draggable';
 import { InertiaPlugin } from 'gsap/InertiaPlugin';
@@ -113,15 +113,13 @@ export function ProjectStrip({ items }: { items: IndexItem[] }) {
               className="group block w-[min(72vw,22rem)] shrink-0 select-none sm:w-[24rem]"
             >
               <div className="bg-ink-2 relative aspect-[4/5] overflow-hidden">
-                <Image
+                <PhotoFrame
                   src={p.thumb.src}
+                  blur={p.thumb.blur}
                   alt={`${p.title}, proyecto de MD&C Arquitectos`}
-                  fill
-                  draggable={false}
                   sizes="(min-width: 640px) 24rem, 72vw"
-                  placeholder="blur"
-                  blurDataURL={p.thumb.blur}
-                  className="pointer-events-none object-cover transition-transform duration-[1200ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.05]"
+                  className="pointer-events-none"
+                  imgClassName="transition-transform duration-[1200ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.03]"
                 />
                 <span className="label text-bone absolute top-4 left-4 drop-shadow">
                   {String(i + 1).padStart(2, '0')}

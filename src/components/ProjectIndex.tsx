@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import { PhotoFrame } from './PhotoFrame';
 import { useMemo, useRef, useState } from 'react';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { FilterBar } from './FilterBar';
@@ -165,15 +165,12 @@ export function ProjectIndex({
         className="bg-ink-2 pointer-events-none fixed top-0 left-0 z-[70] hidden aspect-[4/3] w-[22rem] overflow-hidden shadow-[0_30px_60px_-20px_rgba(0,0,0,0.5)] [@media(hover:hover)_and_(pointer:fine)]:block"
       >
         {hover && (
-          <Image
+          <PhotoFrame
             key={hover.slug}
             src={hover.thumb.src}
+            blur={hover.thumb.blur}
             alt=""
-            fill
             sizes="22rem"
-            placeholder="blur"
-            blurDataURL={hover.thumb.blur}
-            className="object-cover"
           />
         )}
       </div>

@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import { PhotoFrame } from '../PhotoFrame';
 import { useRef } from 'react';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { TransitionLink } from '../TransitionLink';
@@ -34,14 +34,12 @@ export function ProjectGrid({ items }: { items: IndexItem[] }) {
         >
           <TransitionLink href={`/proyectos/${p.slug}`} data-cursor="ver" className="group block">
             <div className="bg-ink-2 relative aspect-[4/5] overflow-hidden">
-              <Image
+              <PhotoFrame
                 src={p.thumb.src}
+                blur={p.thumb.blur}
                 alt={`${p.title}, proyecto de MD&C Arquitectos`}
-                fill
                 sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"
-                placeholder="blur"
-                blurDataURL={p.thumb.blur}
-                className="object-cover transition-transform duration-[1200ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.05]"
+                imgClassName="transition-transform duration-[1200ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.03]"
               />
               <span className="label text-bone absolute top-4 left-4 drop-shadow">
                 {String(i + 1).padStart(2, '0')}
