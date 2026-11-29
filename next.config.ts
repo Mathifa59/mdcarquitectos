@@ -33,7 +33,7 @@ const nextConfig: NextConfig = {
       },
       // Sitio anterior (CodeIgniter, 2021) → rutas nuevas
       { source: '/nosotros', destination: '/estudio', permanent },
-      { source: '/clientes', destination: '/estudio#marcas', permanent },
+      // /clientes ya es una página propia (rediseño 2026-11-26): no se redirige.
       { source: '/portafolio', destination: '/proyectos', permanent },
       {
         source: '/portafolio/arquitectura-retail',
