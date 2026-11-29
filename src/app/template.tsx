@@ -1,21 +1,15 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-import { gsap } from '@/lib/gsap';
+import { useEffect } from 'react';
 import { useUI } from '@/components/UIProvider';
 
 /** Se remonta en cada navegación: destapa la cortina y entra el contenido. */
 export default function Template({ children }: { children: React.ReactNode }) {
   const { reveal } = useUI();
-  const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (reveal()) {
-      gsap.fromTo(
-        ref.current,
-        { y: 48, opacity: 0 },
-        { y: 0, opacity: 1, duration: 1, delay: 0.35, clearProps: 'transform,opacity' },
-      );
-    }
+    // Destapa la cortina. No se anima el contenido completo: mover y desvanecer una página llena de
+    // fotos grandes obligaba a repintarla entera y provocaba tirones al entrar a cada sección.
+    reveal();
   }, [reveal]);
-  return <div ref={ref}>{children}</div>;
+  return <div>{children}</div>;
 }

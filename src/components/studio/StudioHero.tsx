@@ -31,7 +31,7 @@ export function StudioHero({ photos }: { photos: [StudioHeroPhoto, StudioHeroPho
               priority={i === 0}
               quality={80}
             />
-            <p className="label text-bone/85 absolute bottom-6 left-[var(--gutter)] z-10 hidden max-w-[80%] drop-shadow md:block">
+            <p className="label text-bone/85 absolute bottom-6 left-[var(--gutter)] z-10 hidden max-w-[80%] [text-shadow:0_1px_12px_rgba(0,0,0,0.5)] md:block">
               <span className="text-brand-bright mr-3">{i === 0 ? 'I' : 'II'}</span>
               {p.area}
               <span className="text-bone/60 ml-2 hidden lg:inline">· {p.project}</span>
@@ -43,11 +43,11 @@ export function StudioHero({ photos }: { photos: [StudioHeroPhoto, StudioHeroPho
       <div className="from-ink/80 via-ink/20 to-ink/30 pointer-events-none absolute inset-0 bg-gradient-to-t" />
 
       <div className="shell relative z-10 flex min-h-[100svh] flex-col justify-end pt-[calc(var(--header-h)+4rem)] pb-[clamp(4.5rem,9vw,7rem)]">
-        <p className="label text-bone/90 mb-6 drop-shadow">
+        <p className="label text-bone/90 mb-6 [text-shadow:0_1px_12px_rgba(0,0,0,0.5)]">
           <span className="text-brand-bright">{studioHero.label.slice(0, 2)}</span>
           {studioHero.label.slice(2).toUpperCase()}
         </p>
-        <h1 className="display text-[clamp(2.25rem,1rem+4.6vw,5.75rem)] leading-[1] font-extrabold drop-shadow-[0_2px_24px_rgba(0,0,0,0.35)]">
+        <h1 className="display text-[clamp(2.25rem,1rem+4.6vw,5.75rem)] leading-[1] font-extrabold [text-shadow:0_2px_24px_rgba(0,0,0,0.35)]">
           {studioHero.lines.map((l, i) => (
             <WordReveal key={l} as="span" delay={0.15 + i * 0.25} className="block">
               {l}
@@ -55,8 +55,12 @@ export function StudioHero({ photos }: { photos: [StudioHeroPhoto, StudioHeroPho
           ))}
         </h1>
         <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
-          <p className="label text-bone drop-shadow">{studioHero.tagline}</p>
-          <p className="label text-bone/70 tracking-[0.5em] drop-shadow">{studioHero.signature}</p>
+          <p className="label text-bone [text-shadow:0_1px_12px_rgba(0,0,0,0.5)]">
+            {studioHero.tagline}
+          </p>
+          <p className="label text-bone/70 tracking-[0.5em] [text-shadow:0_1px_12px_rgba(0,0,0,0.5)]">
+            {studioHero.signature}
+          </p>
         </div>
       </div>
     </section>

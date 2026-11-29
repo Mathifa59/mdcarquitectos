@@ -3,6 +3,16 @@
 import { useRef } from 'react';
 import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from '@/lib/gsap';
 
+let refreshPending = false;
+const scheduleRefresh = () => {
+  if (refreshPending) return;
+  refreshPending = true;
+  requestAnimationFrame(() => {
+    refreshPending = false;
+    ScrollTrigger.refresh();
+  });
+};
+
 /**
  * Revela una imagen con clip-path: inset() y un scale de 1.15 a 1.
  * `parallax` añade un desplazamiento interno suave (yPercent) mientras se hace scroll.
@@ -77,7 +87,7 @@ export function RevealImage({
           },
         );
       }
-      ScrollTrigger.refresh();
+      scheduleRefresh();
     },
     { scope: wrap },
   );

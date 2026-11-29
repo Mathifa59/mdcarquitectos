@@ -28,9 +28,12 @@ export function PhotoFrame({
   return (
     <div
       className={`absolute inset-0 overflow-hidden ${className}`}
-      style={{ backgroundImage: `url(${blur})`, backgroundSize: 'cover', backgroundPosition: 'center' }}
+      style={{
+        backgroundImage: `linear-gradient(rgba(25,25,25,0.12), rgba(25,25,25,0.12)), url(${blur})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+      }}
     >
-      <div className="absolute inset-0 bg-ink/10 backdrop-blur-xl" aria-hidden="true" />
       <Image
         src={src}
         alt={alt}

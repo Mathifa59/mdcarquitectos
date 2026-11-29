@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { PhotoFrame } from '../PhotoFrame';
 import { WordReveal } from '../WordReveal';
 
@@ -35,14 +35,23 @@ export function ServicesHero({
   slides: ServicesSlide[];
 }) {
   const [i, setI] = useState(0);
+  const [prev, setPrev] = useState<number | null>(null);
   const [paused, setPaused] = useState(false);
+  const go = useCallback(
+    (n: number) => {
+      setPrev(i);
+      setI(n);
+    },
+    [i],
+  );
+  const next = (i + 1) % slides.length;
 
   useEffect(() => {
     if (paused || slides.length < 2) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const t = window.setTimeout(() => setI((n) => (n + 1) % slides.length), INTERVAL);
+    const t = window.setTimeout(() => go(next), INTERVAL);
     return () => window.clearTimeout(t);
-  }, [i, paused, slides.length]);
+  }, [paused, slides.length, go, next]);
 
   return (
     <section
@@ -51,46 +60,51 @@ export function ServicesHero({
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      {slides.map((s, n) => (
-        <div
-          key={s.src}
-          aria-hidden={n !== i}
-          className={`absolute inset-0 transition-opacity duration-[1400ms] ease-in-out ${
-            n === i ? 'opacity-100' : 'opacity-0'
-          }`}
-        >
-          <PhotoFrame
-            src={s.src}
-            blur={s.blur}
-            alt={s.alt}
-            sizes="100vw"
-            priority={n === 0}
-            quality={80}
-          />
-        </div>
-      ))}
+      {slides.map((s, n) =>
+        n !== i && n !== prev && n !== next ? null : (
+          <div
+            key={s.src}
+            aria-hidden={n !== i}
+            className={`absolute inset-0 transition-opacity duration-[1400ms] ease-in-out ${
+              n === i ? 'opacity-100' : 'opacity-0'
+            }`}
+          >
+            <PhotoFrame
+              src={s.src}
+              blur={s.blur}
+              alt={s.alt}
+              sizes="100vw"
+              priority={n === 0}
+              quality={80}
+            />
+          </div>
+        ),
+      )}
       {/* Oscurecimiento leve: firme solo donde va el texto */}
       <div className="from-ink/85 via-ink/10 to-ink/30 pointer-events-none absolute inset-0 bg-gradient-to-t" />
 
       <div className="shell relative z-10 flex min-h-[100svh] flex-col justify-end pt-[calc(var(--header-h)+4rem)] pb-[clamp(4rem,8vw,6.5rem)]">
-        <p className="label text-bone/90 mb-6 drop-shadow">
+        <p className="label text-bone/90 mb-6 [text-shadow:0_1px_12px_rgba(0,0,0,0.5)]">
           <span className="text-brand-bright">{label.slice(0, 2)}</span>
           {label.slice(2)}
         </p>
-        <h1 className="display text-[clamp(2.25rem,1rem+4.4vw,5.5rem)] leading-[1] font-extrabold drop-shadow-[0_2px_24px_rgba(0,0,0,0.35)]">
+        <h1 className="display text-[clamp(2.25rem,1rem+4.4vw,5.5rem)] leading-[1] font-extrabold [text-shadow:0_2px_24px_rgba(0,0,0,0.35)]">
           {lines.map((l, n) => (
             <WordReveal key={l} as="span" delay={0.15 + n * 0.25} className="block">
               {l}
             </WordReveal>
           ))}
         </h1>
-        <p className="text-bone/95 mt-8 max-w-[52ch] text-[clamp(1.0625rem,0.95rem+0.55vw,1.3125rem)] leading-relaxed drop-shadow">
+        <p className="text-bone/95 mt-8 max-w-[52ch] text-[clamp(1.0625rem,0.95rem+0.55vw,1.3125rem)] leading-relaxed [text-shadow:0_1px_14px_rgba(0,0,0,0.5)]">
           {lead}
         </p>
         <div className="mt-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-          <p className="label text-bone drop-shadow">{tagline}</p>
+          <p className="label text-bone [text-shadow:0_1px_12px_rgba(0,0,0,0.5)]">{tagline}</p>
           <div className="flex flex-col gap-3 sm:items-end">
-            <p className="label text-bone/90 drop-shadow" aria-live="polite">
+            <p
+              className="label text-bone/90 [text-shadow:0_1px_12px_rgba(0,0,0,0.5)]"
+              aria-live="polite"
+            >
               <span className="text-brand-bright mr-3">{String(i + 1).padStart(2, '0')}</span>
               {slides[i].label}
               <span className="text-bone/65 ml-2 hidden md:inline">· {slides[i].project}</span>
@@ -103,7 +117,7 @@ export function ServicesHero({
                   role="tab"
                   aria-selected={n === i}
                   aria-label={`Ver foto ${n + 1}: ${s.label}`}
-                  onClick={() => setI(n)}
+                  onClick={() => go(n)}
                   data-cursor="link"
                   className="group py-2"
                 >
