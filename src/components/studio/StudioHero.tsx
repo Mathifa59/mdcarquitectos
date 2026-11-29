@@ -31,7 +31,7 @@ export function StudioHero({ photos }: { photos: [StudioHeroPhoto, StudioHeroPho
               priority={i === 0}
               quality={80}
             />
-            <p className="label text-bone/85 absolute top-[calc(var(--header-h)+1.25rem)] left-[var(--gutter)] z-10 max-w-[70%] drop-shadow md:top-auto md:bottom-6">
+            <p className="label text-bone/85 absolute bottom-6 left-[var(--gutter)] z-10 hidden max-w-[80%] drop-shadow md:block">
               <span className="text-brand-bright mr-3">{i === 0 ? 'I' : 'II'}</span>
               {p.area}
               <span className="text-bone/60 ml-2 hidden lg:inline">· {p.project}</span>
