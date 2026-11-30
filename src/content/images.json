@@ -1371,6 +1371,15 @@
   ],
   "villa-medica": [
     {
+      "src": "/images/projects/villa-medica/02.jpg",
+      "w": 750,
+      "h": 786,
+      "blur": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAARABADASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAMGBAX/xAAjEAACAQQBAwUAAAAAAAAAAAABAhEAAwQSIQVBcRQxMjTx/8QAFQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAaEQACAgMAAAAAAAAAAAAAAAAAAQIRAyEy/9oADAMBAAIRAxEAPwBmNfdOotOxtjiO0RNU9mwrqtxCGQ8g1IoyKz5JEK087A9o9q6NrrL42Fk+ldGZV2TYSAfyhz2NUjRY+A80i59RPAooqMvLJP/Z",
+      "source": "canales",
+      "hero": false,
+      "tier": "mid"
+    },
+    {
       "src": "/images/projects/villa-medica/01.jpg",
       "w": 1017,
       "h": 831,

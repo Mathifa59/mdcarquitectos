@@ -32,7 +32,7 @@ export default function EstudioPage() {
   // Hero: una foto por trayectoria, completas (sin recorte).
   const left = photo('new-balance')!; // New Balance · Jockey Plaza (fachada)
   const right = photo('la-perla')!; // Edificio La Perla
-  const side = heroPhoto('las-flores') ?? photo('las-flores')!;
+  const side = heroPhoto('villa-medica') ?? photo('villa-medica')!;
 
   return (
     <>
@@ -65,11 +65,11 @@ export default function EstudioPage() {
                   <PhotoFrame
                     src={side.src}
                     blur={side.blur}
-                    alt={altOf('las-flores')}
+                    alt={altOf('villa-medica')}
                     sizes="(min-width: 1024px) 40vw, 92vw"
                   />
                 </div>
-                <p className="label text-stone mt-4">Las Flores · Canales Arquitectos</p>
+                <p className="label text-stone mt-4">Villa Médica · Canales Arquitectos</p>
               </div>
             </div>
 
