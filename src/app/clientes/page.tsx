@@ -1,8 +1,11 @@
 import type { Metadata } from 'next';
 import dynamic from 'next/dynamic';
+import { PhotoFrame } from '@/components/PhotoFrame';
 import { Rule } from '@/components/Rule';
 import { WordReveal } from '@/components/WordReveal';
 import { clientsPage } from '@/content/home';
+import { photo, photos } from '@/content/images';
+import { projectBySlug } from '@/content/projects';
 import { pageMeta } from '@/lib/seo';
 
 const Closing = dynamic(() => import('@/components/home/Closing').then((m) => m.Closing));
@@ -14,20 +17,54 @@ export const metadata: Metadata = pageMeta({
     'Empresas, marcas, desarrolladores e instituciones con las que hemos colaborado en arquitectura comercial y desarrollo inmobiliario.',
 });
 
+const alt = (slug: string) => {
+  const p = projectBySlug(slug)!;
+  return `${p.title}, proyecto de MD&C Arquitectos${p.location ? ` en ${p.location}` : ''}`;
+};
+
 export default function ClientesPage() {
+  // Mosaico: una vertical (Topitop) y dos horizontales, fotos completas sin recorte.
+  const tall = photos('topitop-mega-plaza').find((p) => p.src.endsWith('04.webp'))!;
+  const mosaic = [
+    { ...tall, alt: alt('topitop-mega-plaza') },
+    { ...photo('starbucks-cayma')!, alt: alt('starbucks-cayma') },
+    { ...photo('marathon-mega-plaza')!, alt: alt('marathon-mega-plaza') },
+  ];
+
   return (
     <>
-      <section data-header-theme="dark" className="bg-ink text-bone">
-        <div className="shell pt-[calc(var(--header-h)+clamp(3rem,7vw,6rem))] pb-[clamp(3rem,6vw,5rem)]">
-          <p className="label text-bone/70 mb-8">04 / Clientes</p>
-          <h1 className="display t-h1 max-w-[20ch]">
-            <WordReveal as="span" className="block">
-              {clientsPage.title}
-            </WordReveal>
-          </h1>
-          <p className="text-bone/80 mt-8 max-w-[56ch] text-[clamp(1.0625rem,0.98rem+0.4vw,1.25rem)] leading-relaxed">
-            {clientsPage.text}
-          </p>
+      <section className="bg-bone">
+        <div className="shell grid items-end gap-x-12 gap-y-12 pt-[calc(var(--header-h)+clamp(3rem,7vw,6rem))] pb-[clamp(3rem,6vw,5rem)] lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <p className="label text-stone mb-8">04 / Clientes</p>
+            <h1 className="display t-h1 max-w-[16ch]">
+              <WordReveal as="span" className="block">
+                {clientsPage.title}
+              </WordReveal>
+            </h1>
+            <p className="text-graphite mt-8 max-w-[52ch] text-[clamp(1.0625rem,0.98rem+0.4vw,1.25rem)] leading-relaxed">
+              {clientsPage.text}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 lg:col-span-6">
+            {mosaic.map((m, i) => (
+              <div
+                key={m.src}
+                className={`bg-bone-2 relative overflow-hidden ${
+                  i === 0 ? 'row-span-2 aspect-[3/4]' : 'aspect-[4/3]'
+                }`}
+              >
+                <PhotoFrame
+                  src={m.src}
+                  blur={m.blur}
+                  alt={m.alt}
+                  sizes="(min-width: 1024px) 28vw, 46vw"
+                  priority={i === 0}
+                />
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
