@@ -14,7 +14,7 @@ import { pageMeta } from '@/lib/seo';
 const Closing = dynamic(() => import('@/components/home/Closing').then((m) => m.Closing));
 
 export const metadata: Metadata = pageMeta({
-  title: 'El estudio',
+  title: 'Nosotros',
   path: '/estudio',
   description:
     'MD&C Arquitectos nace de la unión de MDC Arquitectos y Canales Arquitectos: arquitectura comercial y corporativa, urbanismo y desarrollo inmobiliario. Conozca a Mariyoli Delgado, José Canales y Renato Canales Delgado.',

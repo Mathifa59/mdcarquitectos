@@ -217,21 +217,6 @@ html:has([data-enlaces]) {
   fill: var(--color-ink);
 }
 
-/* Cursor personalizado: solo en dispositivos con puntero fino */
-.cursor {
-  display: none;
-}
-@media (hover: hover) and (pointer: fine) {
-  html.has-cursor,
-  html.has-cursor a,
-  html.has-cursor button {
-    cursor: none;
-  }
-  html.has-cursor .cursor {
-    display: grid;
-  }
-}
-
 /* Enlace con subrayado que se dibuja */
 .link-draw {
   background-image: linear-gradient(currentColor, currentColor);

@@ -7,7 +7,6 @@ import { UIProvider } from '@/components/UIProvider';
 import { SmoothScroll } from '@/components/SmoothScroll';
 import { Header } from '@/components/Header';
 import { MenuOverlay } from '@/components/MenuOverlay';
-import { LazyCursor } from '@/components/LazyCursor';
 import { heroPhoto, photo } from '@/content/images';
 import { Footer } from '@/components/Footer';
 import { Preloader } from '@/components/Preloader';
@@ -113,7 +112,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
           <Preloader />
           <WhatsAppButton />
-          <LazyCursor />
         </UIProvider>
       </body>
     </html>

@@ -61,7 +61,7 @@ export const whatsappUrl = (
 
 export const nav = [
   { href: '/', label: 'Inicio', caption: 'Dos trayectorias, una visión compartida' },
-  { href: '/estudio', label: 'El estudio', caption: 'Fundadores y equipo' },
+  { href: '/estudio', label: 'Nosotros', caption: 'Fundadores y equipo' },
   { href: '/servicios', label: 'Servicios', caption: 'De la idea a la entrega llave en mano' },
   { href: '/proyectos', label: 'Proyectos', caption: 'Comercial, inmobiliario y más' },
   {

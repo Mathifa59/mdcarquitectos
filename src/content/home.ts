@@ -1,3 +1,5 @@
+import { clientGroups } from './clients';
+
 /**
  * Contenido del inicio y de clientes según las directrices de rediseño (2026-11-26).
  * Los textos son los entregados por la clienta; no se reescriben.
@@ -24,7 +26,7 @@ export const heroPair = [
 ] as const;
 
 export const studioIntro = {
-  label: '01 / El estudio',
+  label: '01 / Nosotros',
   title: 'Dos grandes trayectorias. Una visión que trasciende.',
   paragraphs: [
     'MD&C ARQUITECTOS nace de la unión estratégica de MDC Arquitectos y Canales Arquitectos, dos firmas que integran experiencia, talento y liderazgo en el desarrollo de proyectos arquitectónicos.',
@@ -32,7 +34,7 @@ export const studioIntro = {
     'Con una visión integral del diseño, la gestión y la ejecución, transformamos cada proyecto en una oportunidad para potenciar negocios, generar valor inmobiliario y construir espacios con identidad y carácter.',
   ],
   tagline: 'Diseñamos con visión. Construimos con propósito.',
-  cta: 'Conoce nuestro estudio',
+  cta: 'Conoce nuestro equipo',
 } as const;
 
 export const areas = {
@@ -86,7 +88,7 @@ export const featured = {
 } as const;
 
 /** Destacados que usan su primera foto (portada) en vez de la mejor foto de pantalla completa. */
-export const featuredUseCover: readonly string[] = ['multifamiliar-colonial-cissac', 'casa-asia-golf'];
+export const featuredUseCover: readonly string[] = ['multifamiliar-colonial-cissac', 'casa-asia-golf', 'oficinas-porta'];
 
 /** Eslogan de marca (2026-11-28): sello a gran escala sobre negro carbón. */
 export const slogan = {
@@ -105,53 +107,9 @@ export const closing = {
   text: 'Cuéntenos qué desea desarrollar. Nuestro equipo le ayudará a definir el camino desde la idea hasta su materialización.',
 } as const;
 
-/** Página /clientes. TODO-CONFIRMAR: relación y permiso de uso de cada nombre y logotipo. */
+/** Página /clientes (la lista y los logos viven en content/clients.ts). */
 export const clientsPage = {
   title: 'La confianza que construye nuestra trayectoria.',
   text: 'A lo largo de nuestras trayectorias hemos colaborado con empresas, marcas, desarrolladores e instituciones de distintos sectores. Cada proyecto representa una oportunidad para construir relaciones duraderas y aportar soluciones a medida.',
-  groups: [
-    {
-      title: 'Marcas y empresas',
-      names: [
-        'Topitop',
-        'Marathon',
-        'Porta',
-        'H.Stern',
-        'Starbucks',
-        'KFC',
-        'Burger King',
-        'Indian Chic',
-        'Kuna',
-        'Andean',
-        'Cassinelli',
-        'Celima',
-        'DecorCenter',
-        'Banco Ripley',
-        'Cencosud',
-        'New Balance',
-        'Vainsa Innova',
-        'Mae Alcott',
-        'Sole',
-        'Madam Tusan',
-        'Perulandia',
-        'Hard Rock Café',
-      ],
-    },
-    {
-      title: 'Desarrolladores e instituciones',
-      names: [
-        'CISSAC',
-        'Armas Doomo',
-        'Attura Inmobiliaria',
-        'RedBay del Perú',
-        'Cibertec',
-        'Innova Schools',
-        'GLC Constructores e Inmobiliaria',
-        'Premier Advisory Services',
-        'Dechini',
-        'Sarao',
-        'Mantto',
-      ],
-    },
-  ],
+  groups: clientGroups,
 } as const;

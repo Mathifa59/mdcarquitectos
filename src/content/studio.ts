@@ -9,7 +9,7 @@ export const slogan = 'Ideas que construyen espacios extraordinarios.';
 
 /** Texto institucional anterior de /estudio (se conserva por referencia; ya no se muestra en la página). */
 export const about = {
-  label: '01 / El estudio',
+  label: '01 / Nosotros',
   title: 'Dos trayectorias. Una visión compartida.',
   paragraphs: [
     'MD&C ARQUITECTOS nace de la unión estratégica de MDC Arquitectos y Canales Arquitectos. Integramos la experiencia en arquitectura comercial y corporativa con una sólida trayectoria en arquitectura, urbanismo y desarrollo inmobiliario. Dos equipos complementarios, una visión compartida: crear proyectos que aporten valor a las personas, a los negocios y a la ciudad.',
@@ -22,7 +22,7 @@ export const about = {
 
 /** Hero de /estudio (2026-11-28): tres frases sobre dos fotos contiguas. */
 export const studioHero = {
-  label: '01 / El estudio',
+  label: '01 / Nosotros',
   lines: ['Unimos experiencia.', 'Multiplicamos capacidades.', 'Construimos futuro.'],
   tagline: 'Arquitectura · Gestión · Construcción',
   signature: 'MD&C ARQUITECTOS',

@@ -64,7 +64,7 @@ export default function Home() {
     }),
   );
 
-  const clientNames = clientsPage.groups.flatMap((g) => [...g.names]);
+  const clients = clientsPage.groups.flatMap((g) => g.clients);
 
   return (
     <>
@@ -74,7 +74,7 @@ export default function Home() {
       <FeaturedGrid items={featured} />
       <Slogan />
       <Leadership founders={[mariyoli, jose]} team={[renato]} photos={photos} />
-      <BrandMarquee brands={clientNames} />
+      <BrandMarquee clients={clients} />
       <Closing />
     </>
   );

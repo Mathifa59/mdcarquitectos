@@ -1,136 +1,125 @@
 'use client';
 
-import dynamic from 'next/dynamic';
 import { useSearchParams } from 'next/navigation';
 import { useMemo, useState } from 'react';
 import { FilterBar } from '../FilterBar';
-import { ProjectIndex, type IndexItem } from '../ProjectIndex';
-import { ProjectGrid } from './ProjectGrid';
-const ProjectStrip = dynamic(() => import('./ProjectStrip').then((m) => m.ProjectStrip), {
-  ssr: false,
-});
+import { PhotoFrame } from '../PhotoFrame';
+import { TransitionLink } from '../TransitionLink';
+import type { IndexItem } from '../ProjectIndex';
 
-type View = 'indice' | 'tira' | 'grilla';
-const VIEWS: { id: View; label: string }[] = [
-  { id: 'indice', label: 'Índice' },
-  { id: 'tira', label: 'Tira' },
-  { id: 'grilla', label: 'Grilla' },
-];
+type Item = IndexItem & { studio: string };
 
-/** Filtros por categoría + tres vistas (índice numerado, tira arrastrable, grilla). */
+/** Los dos grupos del portafolio (texto de la clienta, 2026-12-07). */
+const GROUPS = [
+  { id: 'mdc', title: 'Proyectos retail', note: 'Arquitectura comercial y corporativa' },
+  {
+    id: 'canales',
+    title: 'Canales Arquitectos',
+    note: 'Proyectos inmobiliarios, educativos y otros',
+  },
+] as const;
+
+/**
+ * Portafolio en grilla de cuatro columnas, como los destacados del inicio, en dos grupos
+ * (proyectos retail / Canales Arquitectos). Solo se puede filtrar por tipo de proyecto.
+ */
 export function ProjectsBrowser({
   items,
   categories,
 }: {
-  items: (IndexItem & { studio: string })[];
+  items: Item[];
   categories: { slug: string; label: string }[];
 }) {
   const params = useSearchParams();
-  // Admite enlaces como /proyectos?categoria=retail&vista=grilla (redirecciones del sitio anterior).
+  // Admite enlaces como /proyectos?categoria=retail (redirecciones del sitio anterior y del inicio).
   const [filter, setFilter] = useState(() => {
     const c = params.get('categoria');
     return c && categories.some((x) => x.slug === c) ? c : 'all';
   });
-  const [studio, setStudio] = useState(() => {
-    const s = params.get('estudio');
-    return s === 'mdc' || s === 'canales' ? s : 'all';
-  });
-  const [view, setView] = useState<View>(() => {
-    const v = params.get('vista');
-    return v === 'tira' || v === 'grilla' ? v : 'indice';
-  });
 
-  const update = (f: string, v: View, st: string = studio) => {
+  const update = (f: string) => {
     const p = new URLSearchParams(window.location.search);
-    if (st === 'all') p.delete('estudio');
-    else p.set('estudio', st);
+    p.delete('vista');
+    p.delete('estudio');
     if (f === 'all') p.delete('categoria');
     else p.set('categoria', f);
-    if (v === 'indice') p.delete('vista');
-    else p.set('vista', v);
     const q = p.toString();
     window.history.replaceState(null, '', q ? `?${q}` : window.location.pathname);
   };
 
-  const byStudio = useMemo(
-    () => (studio === 'all' ? items : items.filter((i) => i.studio === studio)),
-    [items, studio],
-  );
   const shown = useMemo(
-    () => (filter === 'all' ? byStudio : byStudio.filter((i) => i.category === filter)),
-    [byStudio, filter],
+    () => (filter === 'all' ? items : items.filter((i) => i.category === filter)),
+    [items, filter],
   );
 
   return (
     <div>
-      <div className="mb-10 flex flex-wrap items-center justify-between gap-6 sm:mb-14">
+      <div className="mb-12 sm:mb-16">
         <FilterBar
           value={filter}
           onChange={(f) => {
             setFilter(f);
-            update(f, view);
+            update(f);
           }}
           options={[
-            { slug: 'all', label: 'Todos', count: byStudio.length },
+            { slug: 'all', label: 'Todos', count: items.length },
             ...categories.map((c) => ({
               slug: c.slug,
               label: c.label,
-              count: byStudio.filter((i) => i.category === c.slug).length,
+              count: items.filter((i) => i.category === c.slug).length,
             })),
           ]}
         />
-        <div
-          role="group"
-          aria-label="Vista"
-          className="border-ink/20 flex items-center gap-1 rounded-full border p-1"
-        >
-          {VIEWS.map((v) => (
-            <button
-              key={v.id}
-              aria-pressed={view === v.id}
-              data-cursor="link"
-              onClick={() => {
-                setView(v.id);
-                update(filter, v.id);
-              }}
-              className={`label rounded-full px-4 py-2.5 transition-colors duration-500 ${view === v.id ? 'bg-ink text-bone' : 'hover:text-graphite'}`}
-            >
-              {v.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div
-        role="group"
-        aria-label="Filtrar por estudio"
-        className="mb-10 flex flex-wrap items-center gap-2 sm:mb-14"
-      >
-        <span className="label text-stone mr-2">Estudio</span>
-        {[
-          ['all', 'Todos'],
-          ['mdc', 'MD&C Arquitectos'],
-          ['canales', 'Canales Arquitectos'],
-        ].map(([id, label]) => (
-          <button
-            key={id}
-            aria-pressed={studio === id}
-            data-cursor="link"
-            onClick={() => {
-              setStudio(id);
-              update(filter, view, id);
-            }}
-            className={`label rounded-full border px-4 py-2.5 transition-colors duration-500 ${studio === id ? 'border-ink bg-ink text-bone' : 'border-ink/25 hover:border-ink'}`}
-          >
-            {label}
-          </button>
-        ))}
       </div>
 
       {shown.length === 0 && <p className="text-stone">No hay proyectos en esta categoría.</p>}
-      {view === 'indice' && <ProjectIndex items={shown} />}
-      {view === 'tira' && <ProjectStrip items={shown} />}
-      {view === 'grilla' && <ProjectGrid items={shown} />}
+
+      <div className="space-y-[clamp(4rem,8vw,7rem)]">
+        {GROUPS.map((g) => {
+          const list = shown.filter((i) => i.studio === g.id);
+          if (list.length === 0) return null;
+          return (
+            <section key={g.id} aria-labelledby={`g-${g.id}`}>
+              <div className="border-ink border-t-2 pt-6">
+                <h2
+                  id={`g-${g.id}`}
+                  className="display text-[clamp(1.75rem,1.2rem+2vw,3rem)] leading-[1.05] font-extrabold"
+                >
+                  {g.title}
+                </h2>
+                <p className="label text-stone mt-3">{g.note}</p>
+              </div>
+              <ul className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+                {list.map((p) => (
+                  <li key={p.slug}>
+                    <TransitionLink
+                      href={`/proyectos/${p.slug}`}
+                      data-cursor="ver"
+                      className="group block"
+                    >
+                      <div className="bg-bone-2 relative aspect-[4/3] overflow-hidden">
+                        <PhotoFrame
+                          src={p.thumb.src}
+                          blur={p.thumb.blur}
+                          alt={`${p.title}, proyecto de MD&C Arquitectos`}
+                          sizes="(min-width: 1024px) 22vw, (min-width: 640px) 46vw, 92vw"
+                          imgClassName="transition-transform duration-[1400ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
+                        />
+                      </div>
+                      <p className="label text-stone mt-4">
+                        {[p.categoryLabel, p.location, p.year].filter(Boolean).join(' · ')}
+                      </p>
+                      <h3 className="display mt-2 text-[clamp(1.125rem,1rem+0.5vw,1.375rem)] leading-tight font-extrabold">
+                        {p.title}
+                      </h3>
+                    </TransitionLink>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
+      </div>
     </div>
   );
 }

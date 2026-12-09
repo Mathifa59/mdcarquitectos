@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMeta({
   title: 'Servicios de arquitectura, gerencia y construcción',
   path: '/servicios',
   description:
-    'Arquitectura comercial y retail, desarrollo inmobiliario y urbanismo, corporativa, residencial, gastronómica, educativa e institucional, consultoría, gerencia de proyectos y construcción como contratista principal.',
+    'Diseño y conceptualización, look & feel, consultoría, gerencia de proyectos, implementación, remodelación, estudio de cabida, expediente técnico, construcción como contratista principal y supervisión de obra.',
 });
 
 export default function ServiciosPage() {
@@ -40,7 +40,6 @@ export default function ServiciosPage() {
             {serviceCatalog.map((s, i) => {
               const ph = photo(s.photo.key, s.photo.index);
               const proj = projectBySlug(s.photo.key);
-              const verProyectos = s.category ? `/proyectos?categoria=${s.category}` : '/proyectos';
               return (
                 <li key={s.id} id={s.id} className="scroll-mt-28">
                   {ph && (
@@ -68,21 +67,12 @@ export default function ServiciosPage() {
                     </div>
                     <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
                       <TransitionLink
-                        href={verProyectos}
+                        href="/proyectos"
                         data-cursor="link"
                         className="label link-draw pb-1 font-bold"
                       >
                         Ver proyectos
                       </TransitionLink>
-                      {s.detail && (
-                        <TransitionLink
-                          href={`/servicios/${s.detail}`}
-                          data-cursor="link"
-                          className="label link-draw pb-1 font-bold"
-                        >
-                          Conocer el servicio
-                        </TransitionLink>
-                      )}
                       <TransitionLink
                         href={`/contacto?tipo=${encodeURIComponent(s.tipo)}`}
                         data-cursor="link"

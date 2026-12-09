@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 import { PhotoFrame } from '@/components/PhotoFrame';
+import Image from 'next/image';
 import { Rule } from '@/components/Rule';
 import { WordReveal } from '@/components/WordReveal';
 import { clientsPage } from '@/content/home';
@@ -73,21 +74,34 @@ export default function ClientesPage() {
           {clientsPage.groups.map((g, i) => (
             <div key={g.title}>
               <Rule />
-              <div className="grid-12 mt-8 gap-y-8 sm:mt-10">
-                <h2 className="label text-stone col-span-12 lg:col-span-3">
-                  {String(i + 1).padStart(2, '0')} / {g.title}
-                </h2>
-                <ul className="col-span-12 grid gap-x-8 sm:grid-cols-2 lg:col-span-9 lg:grid-cols-3">
-                  {g.names.map((n) => (
-                    <li
-                      key={n}
-                      className="border-ink/15 display border-t py-5 text-[clamp(1.125rem,1rem+0.6vw,1.5rem)]"
-                    >
-                      {n}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <h2 className="label text-stone mt-8 mb-8 sm:mt-10">
+                <span className="text-brand-bright">{String(i + 1).padStart(2, '0')}</span> /{' '}
+                {g.title}
+              </h2>
+              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5 xl:grid-cols-6">
+                {g.clients.map((c) => (
+                  <li
+                    key={c.name}
+                    className="border-ink/10 hover:border-ink/40 relative flex h-24 items-center justify-center rounded-sm border bg-white px-4 transition-colors duration-500 sm:h-28"
+                  >
+                    {c.logo ? (
+                      <span className="relative block h-12 w-full max-w-[8rem] sm:h-14">
+                        <Image
+                          src={c.logo}
+                          alt={c.name}
+                          fill
+                          sizes="(min-width: 1280px) 8rem, 40vw"
+                          className="object-contain"
+                        />
+                      </span>
+                    ) : (
+                      <span className="display text-ink/80 text-center text-[0.95rem] leading-tight font-bold sm:text-[1.05rem]">
+                        {c.name}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
