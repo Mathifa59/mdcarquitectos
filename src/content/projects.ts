@@ -572,3 +572,32 @@ export const nextProject = (slug: string) => {
   const i = sortedProjects.findIndex((p) => p.slug === slug);
   return sortedProjects[(i + 1) % sortedProjects.length];
 };
+
+/**
+ * Orden del portafolio en /proyectos (2026-12-09): primero los proyectos con las fotos más vistosas y de mayor
+ * calidad, mezclando retail, inmobiliario y corporativo; el resto sigue el orden de `sortedProjects`.
+ */
+const showcaseSlugs = [
+  'indian-chic-real-plaza-puruchuco',
+  'casa-asia-golf',
+  'residencial-los-ciruelos',
+  'topitop-mall-del-sur',
+  'cibertec-san-juan-de-lurigancho',
+  'andean-inkalpaca-mall-aventura-arequipa',
+  'multifamiliar-colonial-cissac',
+  'oficinas-porta',
+  'villa-medica',
+  'new-balance',
+  'vainsa-innova',
+  'la-perla',
+  'marathon-san-borja',
+  'habilitacion-urbana-la-victoria',
+  'starbucks-cayma',
+  'topitop-mega-plaza',
+  'porta-freedom',
+  'residencial-morelli',
+];
+export const showcaseProjects: Project[] = [
+  ...showcaseSlugs.map((s) => projectBySlug(s)).filter((p): p is Project => Boolean(p)),
+  ...sortedProjects.filter((p) => !showcaseSlugs.includes(p.slug)),
+];

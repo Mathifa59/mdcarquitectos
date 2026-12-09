@@ -3,7 +3,7 @@ import { Suspense } from 'react';
 import { ProjectsBrowser } from '@/components/projects/ProjectsBrowser';
 import { WordReveal } from '@/components/WordReveal';
 import { photo } from '@/content/images';
-import { categories, categoryLabel, sortedProjects } from '@/content/projects';
+import { categories, categoryLabel, showcaseProjects } from '@/content/projects';
 import { pageMeta } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({
@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default function ProyectosPage() {
-  const items = sortedProjects.map((p) => {
+  const items = showcaseProjects.map((p) => {
     const ph = photo(p.slug)!;
     return {
       slug: p.slug,
@@ -24,7 +24,6 @@ export default function ProyectosPage() {
       category: p.category,
       categoryLabel: categoryLabel(p.category),
       thumb: { src: ph.src, blur: ph.blur },
-      studio: p.office ? 'canales' : 'mdc',
     };
   });
 

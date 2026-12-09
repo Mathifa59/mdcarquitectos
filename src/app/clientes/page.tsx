@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { Rule } from '@/components/Rule';
 import { WordReveal } from '@/components/WordReveal';
 import { clientsPage } from '@/content/home';
-import { photo, photos } from '@/content/images';
+import { heroPhoto, photo } from '@/content/images';
 import { projectBySlug } from '@/content/projects';
 import { pageMeta } from '@/lib/seo';
 
@@ -24,12 +24,15 @@ const alt = (slug: string) => {
 };
 
 export default function ClientesPage() {
-  // Mosaico: una vertical (Topitop) y dos horizontales, fotos completas sin recorte.
-  const tall = photos('topitop-mega-plaza').find((p) => p.src.endsWith('04.webp'))!;
+  // Mosaico con las fotos más grandes y vistosas (alta resolución, completas, sin recorte):
+  // una grande de retail y dos de desarrolladores e instituciones.
   const mosaic = [
-    { ...tall, alt: alt('topitop-mega-plaza') },
-    { ...photo('starbucks-cayma')!, alt: alt('starbucks-cayma') },
-    { ...photo('marathon-mega-plaza')!, alt: alt('marathon-mega-plaza') },
+    {
+      ...heroPhoto('indian-chic-real-plaza-puruchuco')!,
+      alt: alt('indian-chic-real-plaza-puruchuco'),
+    },
+    { ...photo('cibertec-san-juan-de-lurigancho')!, alt: alt('cibertec-san-juan-de-lurigancho') },
+    { ...photo('residencial-los-ciruelos')!, alt: alt('residencial-los-ciruelos') },
   ];
 
   return (
@@ -53,14 +56,14 @@ export default function ClientesPage() {
               <div
                 key={m.src}
                 className={`bg-bone-2 relative overflow-hidden ${
-                  i === 0 ? 'row-span-2 aspect-[3/4]' : 'aspect-[4/3]'
+                  i === 0 ? 'col-span-2 aspect-[16/10]' : 'aspect-[4/3]'
                 }`}
               >
                 <PhotoFrame
                   src={m.src}
                   blur={m.blur}
                   alt={m.alt}
-                  sizes="(min-width: 1024px) 28vw, 46vw"
+                  sizes="(min-width: 1024px) 40vw, 92vw"
                   priority={i === 0}
                 />
               </div>
