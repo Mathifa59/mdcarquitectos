@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { PhotoFrame } from '../PhotoFrame';
 import { TransitionLink } from '../TransitionLink';
 import { WordReveal } from '../WordReveal';
 import { hero } from '@/content/home';
@@ -47,17 +47,14 @@ export function HeroDual({ cards }: { cards: HeroCard[] }) {
         <div className="mt-12 grid gap-6 sm:mt-16 md:grid-cols-2 md:gap-8">
           {cards.map((c, i) => (
             <TransitionLink key={c.href} href={c.href} data-cursor="ver" className="group block">
-              <div className="bg-ink-2 relative aspect-[16/10] overflow-hidden">
-                <Image
+              <div className="bg-ink-2 relative aspect-[16/9] overflow-hidden">
+                <PhotoFrame
                   src={c.src}
+                  blur={c.blur}
                   alt={c.alt}
-                  fill
                   priority={i === 0}
-                  fetchPriority={i === 0 ? 'high' : 'auto'}
                   sizes="(min-width: 1400px) 640px, (min-width: 768px) 46vw, 92vw"
-                  placeholder="blur"
-                  blurDataURL={c.blur}
-                  className="object-cover transition-transform duration-[1400ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
+                  imgClassName="transition-transform duration-[1400ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.03]"
                 />
               </div>
               <p className="label text-bone/60 mt-5">{c.area}</p>

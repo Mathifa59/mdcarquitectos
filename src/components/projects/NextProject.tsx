@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import { PhotoFrame } from '../PhotoFrame';
 import { useRef, useState } from 'react';
 import { gsap, useGSAP, prefersReducedMotion } from '@/lib/gsap';
 import { TransitionLink } from '../TransitionLink';
@@ -63,15 +63,7 @@ export function NextProject({ slug, title, meta, photo, full }: Props) {
       </p>
       <div data-frame className="absolute inset-0 overflow-hidden will-change-[clip-path]">
         <div data-img className="absolute inset-0 will-change-transform">
-          <Image
-            src={photo.src}
-            alt={photo.alt}
-            fill
-            sizes="100vw"
-            placeholder="blur"
-            blurDataURL={photo.blur}
-            className="object-cover"
-          />
+          <PhotoFrame src={photo.src} blur={photo.blur} alt={photo.alt} sizes="100vw" />
         </div>
         <div className="from-ink/80 via-ink/10 to-ink/30 absolute inset-0 bg-gradient-to-t" />
       </div>

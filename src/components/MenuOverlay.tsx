@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
+import { PhotoFrame } from './PhotoFrame';
 import { gsap, useGSAP, EASE, prefersReducedMotion } from '@/lib/gsap';
 import { getLenis } from '@/lib/lenis';
 import { nav, site, whatsappUrl } from '@/content/site';
@@ -177,14 +177,11 @@ export function MenuOverlay({ previews }: { previews: MenuPreview[] }) {
                 className={`bg-ink-2 absolute inset-0 overflow-hidden transition-[clip-path,opacity] duration-700 ease-[var(--ease-mdc)] ${i === active ? 'opacity-100 [clip-path:inset(0)]' : 'opacity-0 [clip-path:inset(0_0_100%_0)]'}`}
               >
                 {previews[i] && (
-                  <Image
+                  <PhotoFrame
                     src={previews[i].src}
+                    blur={previews[i].blur}
                     alt=""
-                    fill
                     sizes="(min-width: 1024px) 30vw, 0px"
-                    placeholder="blur"
-                    blurDataURL={previews[i].blur}
-                    className="object-cover"
                   />
                 )}
                 <div className="from-ink/80 to-ink/20 absolute inset-0 bg-gradient-to-t via-transparent" />

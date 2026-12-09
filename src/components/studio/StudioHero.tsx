@@ -11,54 +11,47 @@ export type StudioHeroPhoto = {
 };
 
 /**
- * Hero de /estudio: dos fotos panorámicas contiguas (una por trayectoria), completas y sin recortar,
- * con un oscurecimiento leve para que el texto en blanco se lea sin tapar el detalle arquitectónico.
+ * Hero de /nosotros: dos fotos contiguas (una por trayectoria), completas y sin texto encima, y debajo
+ * el titular en dos líneas. Así ninguna foto se corta ni se tapa con letras.
  */
 export function StudioHero({ photos }: { photos: [StudioHeroPhoto, StudioHeroPhoto] }) {
   return (
-    <section
-      data-header-theme="dark"
-      className="bg-ink text-bone relative isolate min-h-[100svh] overflow-hidden"
-    >
-      <div className="absolute inset-0 grid grid-rows-2 gap-px md:grid-cols-2 md:grid-rows-1">
+    <section data-header-theme="dark" className="bg-ink text-bone pt-[var(--header-h)]">
+      <div className="grid gap-px md:grid-cols-2">
         {photos.map((p, i) => (
-          <div key={p.src} className="relative overflow-hidden">
-            <PhotoFrame
-              src={p.src}
-              blur={p.blur}
-              alt={p.alt}
-              sizes="(min-width: 768px) 50vw, 100vw"
-              priority={i === 0}
-              quality={80}
-            />
-            <p className="label text-bone/85 absolute bottom-6 left-[var(--gutter)] z-10 hidden max-w-[80%] [text-shadow:0_1px_12px_rgba(0,0,0,0.5)] md:block">
+          <figure key={p.src} className="m-0">
+            <div className="relative h-[44svh] overflow-hidden md:h-[54svh]">
+              <PhotoFrame
+                src={p.src}
+                blur={p.blur}
+                alt={p.alt}
+                sizes="(min-width: 768px) 50vw, 100vw"
+                priority={i === 0}
+                quality={82}
+              />
+            </div>
+            <figcaption className="label text-bone/80 px-[var(--gutter)] pt-4">
               <span className="text-brand-bright mr-3">{i === 0 ? 'I' : 'II'}</span>
               {p.area}
-              <span className="text-bone/60 ml-2 hidden lg:inline">· {p.project}</span>
-            </p>
-          </div>
+              <span className="text-bone/55 ml-2 hidden lg:inline">· {p.project}</span>
+            </figcaption>
+          </figure>
         ))}
       </div>
-      {/* Oscurecimiento leve, más suave arriba y más firme donde va el texto */}
-      <div className="from-ink/80 via-ink/20 to-ink/30 pointer-events-none absolute inset-0 bg-gradient-to-t" />
 
-      <div className="shell relative z-10 flex min-h-[100svh] flex-col justify-end pt-[calc(var(--header-h)+4rem)] pb-[clamp(4.5rem,9vw,7rem)]">
-        <p className="label text-bone/90 mb-6 [text-shadow:0_1px_12px_rgba(0,0,0,0.5)]">
+      <div className="shell pt-[clamp(2.5rem,5vw,4.5rem)] pb-[clamp(3.5rem,7vw,6rem)]">
+        <p className="label text-bone/85 mb-6">
           <span className="text-brand-bright">{studioHero.label.slice(0, 2)}</span>
           {studioHero.label.slice(2).toUpperCase()}
         </p>
-        <h1 className="display max-w-[26ch] text-[clamp(1.9rem,0.8rem+3vw,3.75rem)] leading-[1.1] font-extrabold [text-shadow:0_2px_24px_rgba(0,0,0,0.35)]">
+        <h1 className="display max-w-[26ch] text-[clamp(1.9rem,0.8rem+3vw,3.75rem)] leading-[1.12] font-extrabold">
           <WordReveal as="span" delay={0.15} stagger={0.05} className="block">
             {studioHero.lines.join(' ')}
           </WordReveal>
         </h1>
         <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
-          <p className="label text-bone [text-shadow:0_1px_12px_rgba(0,0,0,0.5)]">
-            {studioHero.tagline}
-          </p>
-          <p className="label text-bone/70 tracking-[0.5em] [text-shadow:0_1px_12px_rgba(0,0,0,0.5)]">
-            {studioHero.signature}
-          </p>
+          <p className="label text-bone">{studioHero.tagline}</p>
+          <p className="label text-bone/70 tracking-[0.5em]">{studioHero.signature}</p>
         </div>
       </div>
     </section>

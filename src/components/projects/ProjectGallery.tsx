@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useRef, useState } from 'react';
 import { gsap, useGSAP } from '@/lib/gsap';
 import type { Block, GPhoto } from '@/lib/gallery';
+import { PhotoFrame } from '../PhotoFrame';
 import { RevealImage } from '../RevealImage';
 import type { LightboxPhoto } from './Lightbox';
 
@@ -83,7 +84,11 @@ export function ProjectGallery({
         {blocks.map((b, i) => {
           if (b.type === 'wide') {
             return (
-              <RevealImage key={i} parallax={7} className="h-[min(92svh,60vw)] w-full">
+              <RevealImage
+                key={i}
+                className="max-h-[92svh] w-full"
+                aspect={`${b.photo.w} / ${b.photo.h}`}
+              >
                 <button
                   type="button"
                   onClick={() => setOpen(b.photo.idx)}
@@ -91,14 +96,11 @@ export function ProjectGallery({
                   aria-label={`Ampliar foto ${b.photo.idx + 1} de ${all.length}`}
                   className="absolute inset-0"
                 >
-                  <Image
+                  <PhotoFrame
                     src={b.photo.src}
+                    blur={b.photo.blur}
                     alt={alt(b.photo)}
-                    fill
                     sizes="100vw"
-                    placeholder="blur"
-                    blurDataURL={b.photo.blur}
-                    className="object-cover"
                   />
                 </button>
               </RevealImage>

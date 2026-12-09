@@ -56,53 +56,51 @@ export function ServicesHero({
   return (
     <section
       data-header-theme="dark"
-      className="bg-ink text-bone relative isolate min-h-[100svh] overflow-hidden"
+      className="bg-ink text-bone pt-[var(--header-h)]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      {slides.map((s, n) =>
-        n !== i && n !== prev && n !== next ? null : (
-          <div
-            key={s.src}
-            aria-hidden={n !== i}
-            className={`absolute inset-0 transition-opacity duration-[1400ms] ease-in-out ${
-              n === i ? 'opacity-100' : 'opacity-0'
-            }`}
-          >
-            <PhotoFrame
-              src={s.src}
-              blur={s.blur}
-              alt={s.alt}
-              sizes="100vw"
-              priority={n === 0}
-              quality={80}
-            />
-          </div>
-        ),
-      )}
-      {/* Oscurecimiento leve: firme solo donde va el texto */}
-      <div className="from-ink/85 via-ink/10 to-ink/30 pointer-events-none absolute inset-0 bg-gradient-to-t" />
+      {/* Foto completa (sin recorte y sin texto encima) */}
+      <div className="relative h-[46svh] overflow-hidden md:h-[56svh]">
+        {slides.map((s, n) =>
+          n !== i && n !== prev && n !== next ? null : (
+            <div
+              key={s.src}
+              aria-hidden={n !== i}
+              className={`absolute inset-0 transition-opacity duration-[1400ms] ease-in-out ${
+                n === i ? 'opacity-100' : 'opacity-0'
+              }`}
+            >
+              <PhotoFrame
+                src={s.src}
+                blur={s.blur}
+                alt={s.alt}
+                sizes="100vw"
+                priority={n === 0}
+                quality={80}
+              />
+            </div>
+          ),
+        )}
+      </div>
 
-      <div className="shell relative z-10 flex min-h-[100svh] flex-col justify-end pt-[calc(var(--header-h)+4rem)] pb-[clamp(4rem,8vw,6.5rem)]">
-        <p className="label text-bone/90 mb-6 [text-shadow:0_1px_12px_rgba(0,0,0,0.5)]">
+      <div className="shell pt-[clamp(2.5rem,5vw,4.5rem)] pb-[clamp(3.5rem,7vw,6rem)]">
+        <p className="label text-bone/90 mb-6">
           <span className="text-brand-bright">{label.slice(0, 2)}</span>
           {label.slice(2)}
         </p>
-        <h1 className="display max-w-[28ch] text-[clamp(1.9rem,0.8rem+3vw,3.75rem)] leading-[1.1] font-extrabold [text-shadow:0_2px_24px_rgba(0,0,0,0.35)]">
+        <h1 className="display max-w-[28ch] text-[clamp(1.9rem,0.8rem+3vw,3.75rem)] leading-[1.1] font-extrabold">
           <WordReveal as="span" delay={0.15} stagger={0.05} className="block">
             {lines.join(' ')}
           </WordReveal>
         </h1>
-        <p className="text-bone/95 mt-8 max-w-[52ch] text-[clamp(1.0625rem,0.95rem+0.55vw,1.3125rem)] leading-relaxed [text-shadow:0_1px_14px_rgba(0,0,0,0.5)]">
+        <p className="text-bone/95 mt-8 max-w-[52ch] text-[clamp(1.0625rem,0.95rem+0.55vw,1.3125rem)] leading-relaxed">
           {lead}
         </p>
         <div className="mt-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-          <p className="label text-bone [text-shadow:0_1px_12px_rgba(0,0,0,0.5)]">{tagline}</p>
+          <p className="label text-bone">{tagline}</p>
           <div className="flex flex-col gap-3 sm:items-end">
-            <p
-              className="label text-bone/90 [text-shadow:0_1px_12px_rgba(0,0,0,0.5)]"
-              aria-live="polite"
-            >
+            <p className="label text-bone/90" aria-live="polite">
               <span className="text-brand-bright mr-3">{String(i + 1).padStart(2, '0')}</span>
               {slides[i].label}
               <span className="text-bone/65 ml-2 hidden md:inline">· {slides[i].project}</span>

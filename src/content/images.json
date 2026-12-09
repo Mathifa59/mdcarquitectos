@@ -690,15 +690,6 @@
   ],
   "new-balance": [
     {
-      "src": "/images/projects/new-balance/02.webp",
-      "w": 1600,
-      "h": 1200,
-      "blur": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAMABADASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAABQT/xAAfEAACAQQCAwAAAAAAAAAAAAABAgMABBEhBRIiMZH/xAAUAQEAAAAAAAAAAAAAAAAAAAAC/8QAFxEAAwEAAAAAAAAAAAAAAAAAAAERIf/aAAwDAQACEQMRAD8AF420Sa2eWaRFCtjB9nVR3kKhmVSPEjO6W4S2jn4tpX7dizKcHWhRl1gSthV+UE9gnT//2Q==",
-      "source": "curated",
-      "hero": true,
-      "tier": "hi"
-    },
-    {
       "src": "/images/projects/new-balance/01.jpg",
       "w": 1236,
       "h": 890,
@@ -706,6 +697,15 @@
       "source": "old",
       "hero": false,
       "tier": "mid"
+    },
+    {
+      "src": "/images/projects/new-balance/02.webp",
+      "w": 1600,
+      "h": 1200,
+      "blur": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAMABADASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAABQT/xAAfEAACAQQCAwAAAAAAAAAAAAABAgMABBEhBRIiMZH/xAAUAQEAAAAAAAAAAAAAAAAAAAAC/8QAFxEAAwEAAAAAAAAAAAAAAAAAAAERIf/aAAwDAQACEQMRAD8AF420Sa2eWaRFCtjB9nVR3kKhmVSPEjO6W4S2jn4tpX7dizKcHWhRl1gSthV+UE9gnT//2Q==",
+      "source": "curated",
+      "hero": true,
+      "tier": "hi"
     },
     {
       "src": "/images/projects/new-balance/03.webp",
@@ -1207,19 +1207,19 @@
   ],
   "habilitacion-urbana-la-victoria": [
     {
-      "src": "/images/projects/habilitacion-urbana-la-victoria/01.jpg",
-      "w": 1570,
-      "h": 883,
-      "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAJABADASIAAhEBAxEB/8QAFAABAAAAAAAAAAAAAAAAAAAABP/EACQQAAIABQEJAAAAAAAAAAAAAAECAAMEEcESBSEyM1FxcnOR/8QAFQEBAQAAAAAAAAAAAAAAAAAAAgP/xAAVEQEBAAAAAAAAAAAAAAAAAAABAP/aAAwDAQACEQMRAD8AVWzaexQ6QzDpc37AQZKQvJdmFpZF9Mwbh9xCZ3PXyXEG2pwN6sxMJN//2Q==",
+      "src": "/images/projects/habilitacion-urbana-la-victoria/02.jpg",
+      "w": 1472,
+      "h": 828,
+      "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAJABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAIDBf/EACEQAAEEAQMFAAAAAAAAAAAAAAEAAgMSIQQRExUyM1GB/8QAFQEBAQAAAAAAAAAAAAAAAAAAAgP/xAAWEQEBAQAAAAAAAAAAAAAAAAABABH/2gAMAwEAAhEDEQA/AE4RqKudJI4DLbSA539I6dFZ947G1g4uBIWZL2KMHm+FRFm5f//Z",
       "source": "canales",
       "hero": false,
       "tier": "mid"
     },
     {
-      "src": "/images/projects/habilitacion-urbana-la-victoria/02.jpg",
-      "w": 1472,
-      "h": 828,
-      "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAJABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAIDBf/EACEQAAEEAQMFAAAAAAAAAAAAAAEAAgMSIQQRExUyM1GB/8QAFQEBAQAAAAAAAAAAAAAAAAAAAgP/xAAWEQEBAQAAAAAAAAAAAAAAAAABABH/2gAMAwEAAhEDEQA/AE4RqKudJI4DLbSA539I6dFZ947G1g4uBIWZL2KMHm+FRFm5f//Z",
+      "src": "/images/projects/habilitacion-urbana-la-victoria/01.jpg",
+      "w": 1570,
+      "h": 883,
+      "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAJABADASIAAhEBAxEB/8QAFAABAAAAAAAAAAAAAAAAAAAABP/EACQQAAIABQEJAAAAAAAAAAAAAAECAAMEEcESBSEyM1FxcnOR/8QAFQEBAQAAAAAAAAAAAAAAAAAAAgP/xAAVEQEBAAAAAAAAAAAAAAAAAAABAP/aAAwDAQACEQMRAD8AVWzaexQ6QzDpc37AQZKQvJdmFpZF9Mwbh9xCZ3PXyXEG2pwN6sxMJN//2Q==",
       "source": "canales",
       "hero": false,
       "tier": "mid"
