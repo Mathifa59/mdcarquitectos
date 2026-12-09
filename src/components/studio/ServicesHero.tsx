@@ -88,12 +88,10 @@ export function ServicesHero({
           <span className="text-brand-bright">{label.slice(0, 2)}</span>
           {label.slice(2)}
         </p>
-        <h1 className="display text-[clamp(2.25rem,1rem+4.4vw,5.5rem)] leading-[1] font-extrabold [text-shadow:0_2px_24px_rgba(0,0,0,0.35)]">
-          {lines.map((l, n) => (
-            <WordReveal key={l} as="span" delay={0.15 + n * 0.25} className="block">
-              {l}
-            </WordReveal>
-          ))}
+        <h1 className="display max-w-[28ch] text-[clamp(1.9rem,0.8rem+3vw,3.75rem)] leading-[1.1] font-extrabold [text-shadow:0_2px_24px_rgba(0,0,0,0.35)]">
+          <WordReveal as="span" delay={0.15} stagger={0.05} className="block">
+            {lines.join(' ')}
+          </WordReveal>
         </h1>
         <p className="text-bone/95 mt-8 max-w-[52ch] text-[clamp(1.0625rem,0.95rem+0.55vw,1.3125rem)] leading-relaxed [text-shadow:0_1px_14px_rgba(0,0,0,0.5)]">
           {lead}

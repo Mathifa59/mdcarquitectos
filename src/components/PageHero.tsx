@@ -46,7 +46,7 @@ export function PageHero({
             {title}
           </WordReveal>
         </h1>
-        {lead && <p className="t-lead text-bone/85 mt-10 max-w-[34ch]">{lead}</p>}
+        {lead && <p className="t-lead text-bone/85 mt-10 max-w-[56ch]">{lead}</p>}
       </div>
     </section>
   );

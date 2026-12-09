@@ -36,9 +36,9 @@ export default function ClientesPage() {
     <>
       <section className="bg-bone">
         <div className="shell grid items-end gap-x-12 gap-y-12 pt-[calc(var(--header-h)+clamp(3rem,7vw,6rem))] pb-[clamp(3rem,6vw,5rem)] lg:grid-cols-12">
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-7">
             <p className="label text-stone mb-8">04 / Clientes</p>
-            <h1 className="display t-h1 max-w-[16ch]">
+            <h1 className="display max-w-[24ch] text-[clamp(1.9rem,0.9rem+2.7vw,3.5rem)] leading-[1.1] font-extrabold">
               <WordReveal as="span" className="block">
                 {clientsPage.title}
               </WordReveal>
@@ -48,7 +48,7 @@ export default function ClientesPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 lg:col-span-6">
+          <div className="grid grid-cols-2 gap-3 lg:col-span-5">
             {mosaic.map((m, i) => (
               <div
                 key={m.src}

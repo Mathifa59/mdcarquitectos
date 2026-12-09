@@ -78,7 +78,7 @@ export function ProjectHero({ title, categoryLabel, location, year, photo, immer
           >
             ← Proyectos
           </TransitionLink>
-          <h1 className="display t-h1 max-w-[14ch]">
+          <h1 className="display t-h1 max-w-[22ch] leading-[1.08]">
             <WordReveal as="span" delay={0.2} className="block">
               {title}
             </WordReveal>
@@ -108,7 +108,7 @@ export function ProjectHero({ title, categoryLabel, location, year, photo, immer
             ← Proyectos
           </TransitionLink>
           <div className="mt-16 lg:mt-0">
-            <h1 className="display text-[clamp(2.6rem,1.1rem+6vw,7.25rem)]">
+            <h1 className="display text-[clamp(2.25rem,1rem+3.2vw,3.75rem)] leading-[1.08]">
               <WordReveal as="span" delay={0.2} className="block">
                 {title}
               </WordReveal>

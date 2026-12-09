@@ -58,6 +58,17 @@ export default function EstudioPage() {
       {/* Nuestro enfoque */}
       <section className="bg-bone py-[clamp(4.5rem,9vw,8rem)]">
         <div className="shell">
+          <div className="mb-[clamp(2.5rem,5vw,4rem)]">
+            <p className="label text-stone flex items-center gap-4">
+              <span aria-hidden="true" className="bg-brand-bright h-0.5 w-10" />
+              {approach.label}
+            </p>
+            <h2 className="display mt-6 max-w-[30ch] text-[clamp(1.9rem,0.9rem+2.9vw,3.5rem)] leading-[1.1] font-extrabold">
+              <SplitReveal as="span" className="block">
+                {approach.headline}
+              </SplitReveal>
+            </h2>
+          </div>
           <div className="grid-12 gap-y-12">
             <div className="col-span-12 lg:col-span-5">
               <div className="lg:sticky lg:top-28">
@@ -74,16 +85,6 @@ export default function EstudioPage() {
             </div>
 
             <div className="col-span-12 lg:col-span-7">
-              <p className="label text-stone flex items-center gap-4">
-                <span aria-hidden="true" className="bg-brand-bright h-0.5 w-10" />
-                {approach.label}
-              </p>
-              <h2 className="display mt-6 max-w-[18ch] text-[clamp(2.1rem,1.2rem+3.4vw,4.25rem)] leading-[1.02] font-extrabold">
-                <SplitReveal as="span" className="block">
-                  {approach.headline}
-                </SplitReveal>
-              </h2>
-
               <div className="mt-12 grid gap-x-10 gap-y-9 sm:grid-cols-2">
                 {approach.blocks.map((b) => (
                   <div key={b.slice(0, 24)}>
@@ -93,7 +94,7 @@ export default function EstudioPage() {
                 ))}
               </div>
 
-              <p className="display mt-14 max-w-[24ch] text-[clamp(1.5rem,1.1rem+1.6vw,2.5rem)] leading-tight font-extrabold">
+              <p className="display mt-14 text-[clamp(1.4rem,1rem+1.4vw,2.25rem)] leading-[1.15] font-extrabold">
                 {approach.closing}
               </p>
             </div>

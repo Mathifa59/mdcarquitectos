@@ -141,7 +141,7 @@ export default async function PerfilPage({ params }: { params: Promise<Params> }
             <p className="label text-stone">{m.role}</p>
             <div className="text-ink/85 mt-8 max-w-[60ch] space-y-6 text-[1.0625rem] leading-relaxed">
               {m.bio.map((p, i) => (
-                <p key={p.slice(0, 24)} className={i === 0 ? 't-lead text-ink max-w-none' : ''}>
+                <p key={p.slice(0, 24)} className={i === 0 ? 'text-ink max-w-none text-[clamp(1.25rem,1.05rem+0.8vw,1.75rem)] leading-snug' : ''}>
                   {p}
                 </p>
               ))}
@@ -193,7 +193,7 @@ export default async function PerfilPage({ params }: { params: Promise<Params> }
           <div className="shell">
             <Rule />
             <div className="mt-10 mb-12 flex flex-wrap items-end justify-between gap-6 sm:mb-16">
-              <h2 className="display t-h3 max-w-[14ch]">
+              <h2 className="display max-w-[30ch] text-[clamp(1.75rem,1.1rem+2vw,3rem)] leading-[1.1] font-extrabold">
                 <SplitReveal as="span" className="block">
                   {m.projectsTitle ?? `Proyectos de ${m.name.split(' ')[0]}`}
                 </SplitReveal>

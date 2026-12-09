@@ -47,12 +47,10 @@ export function StudioHero({ photos }: { photos: [StudioHeroPhoto, StudioHeroPho
           <span className="text-brand-bright">{studioHero.label.slice(0, 2)}</span>
           {studioHero.label.slice(2).toUpperCase()}
         </p>
-        <h1 className="display text-[clamp(2.25rem,1rem+4.6vw,5.75rem)] leading-[1] font-extrabold [text-shadow:0_2px_24px_rgba(0,0,0,0.35)]">
-          {studioHero.lines.map((l, i) => (
-            <WordReveal key={l} as="span" delay={0.15 + i * 0.25} className="block">
-              {l}
-            </WordReveal>
-          ))}
+        <h1 className="display max-w-[26ch] text-[clamp(1.9rem,0.8rem+3vw,3.75rem)] leading-[1.1] font-extrabold [text-shadow:0_2px_24px_rgba(0,0,0,0.35)]">
+          <WordReveal as="span" delay={0.15} stagger={0.05} className="block">
+            {studioHero.lines.join(' ')}
+          </WordReveal>
         </h1>
         <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
           <p className="label text-bone [text-shadow:0_1px_12px_rgba(0,0,0,0.5)]">

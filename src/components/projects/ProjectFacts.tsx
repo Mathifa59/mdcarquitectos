@@ -131,7 +131,7 @@ export function ProjectFacts({
               </div>
             ) : (
               hasText && (
-                <p className="t-lead text-ink/85 mt-14 max-w-[34ch] sm:mt-20">
+                <p className="t-lead text-ink/85 mt-14 max-w-[48ch] sm:mt-20">
                   <SplitReveal as="span" className="block">
                     {[sentence, scopeText].filter(Boolean).join(' ')}
                   </SplitReveal>
